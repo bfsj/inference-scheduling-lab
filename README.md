@@ -1,6 +1,6 @@
-# KV Admission Lab
+# Inference Scheduling Lab
 
-KV Admission Lab 用固定的请求轨迹和 KV 页预算，对比 LLM 推理服务的接纳、路由和批调度策略。GPU 后端使用固定版本的 nano-vLLM。每个副本独立管理 KV 页，请求分配到副本后在同一张卡上完成生成。[服务结构与默认配置](docs/OVERVIEW.md) · [实验结果](docs/V2.md)
+Inference Scheduling Lab 用固定的请求轨迹和 KV 页预算，对比 LLM 推理服务的接纳、路由和批调度策略。GPU 后端使用固定版本的 nano-vLLM。每个副本独立管理 KV 页，请求分配到副本后在同一张卡上完成生成。[服务结构与默认配置](docs/OVERVIEW.md) · [实验结果](docs/V2.md)
 
 ## HTTP 延迟目标与长输出
 

@@ -59,7 +59,7 @@ python -B -m unittest -v tests.test_cache_repeat tests.test_cache_evidence
 
 ## 在 GPU 上重跑第 5–8 轮
 
-在 Linux 准备仓库 [配置说明](../../README.md) 给出的软件、可见的 RTX 4090、本地权重和指定版本 nano-vLLM。设 `MODEL` 和 `NANO_REPO` 为各自绝对路径，在 KV Admission Lab 仓库根目录执行下列命令。涉及启动环境的 `python` 应指向同一 Python 3.11 GPU 环境。CLI 的设备号是 `nvidia-smi` 的物理编号。要与原四轮合并，核验器要求同一主机、物理 GPU UUID、软件、输入和算子源码。
+在 Linux 准备仓库 [配置说明](../../README.md) 给出的软件、可见的 RTX 4090、本地权重和指定版本 nano-vLLM。设 `MODEL` 和 `NANO_REPO` 为各自绝对路径，在 Inference Scheduling Lab 仓库根目录执行下列命令。涉及启动环境的 `python` 应指向同一 Python 3.11 GPU 环境。CLI 的设备号是 `nvidia-smi` 的物理编号。要与原四轮合并，核验器要求同一主机、物理 GPU UUID、软件、输入和算子源码。
 
 ```sh
 set -e

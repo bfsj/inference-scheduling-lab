@@ -1,6 +1,6 @@
 # 服务结构与调度配置
 
-KV Admission Lab 在固定版本的 nano-vLLM 上运行模型。网关接收请求、分词并选择副本，各副本拥有独立的请求队列和 KV 页池。模型权重各加载一份，请求在选定的副本上完成生成。[HTTP 服务](../engine/stream_api.py) · [模型 worker](../engine/nano_worker.py)
+Inference Scheduling Lab 在固定版本的 nano-vLLM 上运行模型。网关接收请求、分词并选择副本，各副本拥有独立的请求队列和 KV 页池。模型权重各加载一份，请求在选定的副本上完成生成。[HTTP 服务](../engine/stream_api.py) · [模型 worker](../engine/nano_worker.py)
 
 ## 一个请求的执行路径
 

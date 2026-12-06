@@ -2,7 +2,7 @@
 
 ## 从归档重算
 
-从 KV Admission Lab 仓库根目录执行以下命令。两项检查只使用 Python 标准库，包含 SQLite。第一项从客户端逐事件时间戳独立重算达标率、尾延迟、配对差及有效容量档，并检查每臂的逻辑页池初态。C 组还要逐条核对数据库中可重读的事件。
+从 Inference Scheduling Lab 仓库根目录执行以下命令。两项检查只使用 Python 标准库，包含 SQLite。第一项从客户端逐事件时间戳独立重算达标率、尾延迟、配对差及有效容量档，并检查每臂的逻辑页池初态。C 组还要逐条核对数据库中可重读的事件。
 
 ```sh
 python -Bm checks.check_http_slo results/http-slo-capacity
