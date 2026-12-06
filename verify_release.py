@@ -56,6 +56,11 @@ def main():
         run(root, "-m", "checks.check_fault_study", "results/fault-v2/cpu")
         run(root, "-m", "checks.check_fault_study", "results/fault-v2/gpu/data", "--monitor", "results/fault-v2/gpu")
         run(root, "-m", "checks.check_stream_load", "results/http-burst-4b")
+        for path in ("results/http-slo-capacity", "results/http-slo-capacity/low-rate-followup"):
+            run(root, "-m", "checks.check_http_slo", path)
+            run(root, "-m", "checks.check_http_slo_monitor", path)
+        run(root, "-m", "checks.check_long_output", "results/http-long-output")
+        run(root, "-m", "checks.check_http_slo_monitor", "results/http-long-output")
         router = Path(tmp) / "router"
         with ZipFile(root / "results/router-gpu-replay.zip") as archive:
             archive.extractall(router)

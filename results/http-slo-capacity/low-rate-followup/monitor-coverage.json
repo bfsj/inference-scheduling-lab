@@ -1,0 +1,187 @@
+{
+  "device": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "observed_samples": {
+    "baseline": 302,
+    "run": 11964,
+    "tail": 60
+  },
+  "required_quiet_s": 15,
+  "measured_quiet_s": 15.052732609,
+  "target_sampling_ms": 50.0,
+  "p95_sampling_gap_ms": 50.46859,
+  "max_sampling_gap_ms": 74.153513,
+  "visible_compute_processes": [
+    [
+      2006913,
+      "python",
+      "worker"
+    ]
+  ],
+  "visible_graphics_processes": [
+    [
+      2523,
+      "Xorg",
+      "other"
+    ]
+  ],
+  "foreign_compute_pids": [],
+  "foreign_active_pids": [],
+  "busy_sample_epochs_without_visible_benchmark_compute_pid": [
+    1796224522479318598,
+    1796224522529342208,
+    1796224522579324589,
+    1796224522629344313,
+    1796224522679343535,
+    1796224522729343335,
+    1796224522779342613,
+    1796224522829343854,
+    1796224522879343955,
+    1796224522929344076
+  ],
+  "cases": [
+    {
+      "case": "rounds/r1-rate1-A",
+      "start_ns": 1796223939928659456,
+      "last_response_ns": 1796224003214170112,
+      "client_end_ns": 1796224003214473216,
+      "sample_count": 1268,
+      "max_sampling_gap_ms": 51.776751,
+      "gpu_utilization_range_pct": [
+        0,
+        42
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r1-rate1-B",
+      "start_ns": 1796224004686482944,
+      "last_response_ns": 1796224067875687936,
+      "client_end_ns": 1796224067875966464,
+      "sample_count": 1265,
+      "max_sampling_gap_ms": 51.619304,
+      "gpu_utilization_range_pct": [
+        0,
+        44
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r1-rate1-C",
+      "start_ns": 1796224069207027456,
+      "last_response_ns": 1796224132409790976,
+      "client_end_ns": 1796224132410291968,
+      "sample_count": 1266,
+      "max_sampling_gap_ms": 51.057822,
+      "gpu_utilization_range_pct": [
+        0,
+        44
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r2-rate1-A",
+      "start_ns": 1796224262949751552,
+      "last_response_ns": 1796224326143661056,
+      "client_end_ns": 1796224326143940864,
+      "sample_count": 1266,
+      "max_sampling_gap_ms": 51.056049,
+      "gpu_utilization_range_pct": [
+        0,
+        40
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r2-rate1-B",
+      "start_ns": 1796224133788260864,
+      "last_response_ns": 1796224196977381120,
+      "client_end_ns": 1796224196977661440,
+      "sample_count": 1265,
+      "max_sampling_gap_ms": 51.422257,
+      "gpu_utilization_range_pct": [
+        0,
+        44
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r2-rate1-C",
+      "start_ns": 1796224198322795520,
+      "last_response_ns": 1796224261543745536,
+      "client_end_ns": 1796224261544032768,
+      "sample_count": 1267,
+      "max_sampling_gap_ms": 51.53347,
+      "gpu_utilization_range_pct": [
+        0,
+        44
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r3-rate1-A",
+      "start_ns": 1796224393229742848,
+      "last_response_ns": 1796224456423481088,
+      "client_end_ns": 1796224456423764992,
+      "sample_count": 1265,
+      "max_sampling_gap_ms": 51.89805,
+      "gpu_utilization_range_pct": [
+        0,
+        43
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r3-rate1-B",
+      "start_ns": 1796224457756184320,
+      "last_response_ns": 1796224520950254336,
+      "client_end_ns": 1796224520950550528,
+      "sample_count": 1266,
+      "max_sampling_gap_ms": 51.179439,
+      "gpu_utilization_range_pct": [
+        0,
+        43
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    },
+    {
+      "case": "rounds/r3-rate1-C",
+      "start_ns": 1796224327535554816,
+      "last_response_ns": 1796224390732398592,
+      "client_end_ns": 1796224390732893696,
+      "sample_count": 1266,
+      "max_sampling_gap_ms": 51.461159,
+      "gpu_utilization_range_pct": [
+        0,
+        40
+      ],
+      "gpu_memory_range_bytes": [
+        9770631168,
+        9770631168
+      ]
+    }
+  ]
+}

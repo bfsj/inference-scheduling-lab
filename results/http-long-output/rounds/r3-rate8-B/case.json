@@ -1,0 +1,82 @@
+{
+  "phase": "mixed_length",
+  "rate": 8,
+  "round": 3,
+  "arm": "B",
+  "attempt": 1,
+  "config": {
+    "chunk_budget": 128,
+    "max_num_batched_tokens": 128,
+    "max_num_seqs": 16,
+    "pages": 16,
+    "router": "work",
+    "max_active": 128,
+    "prefix_cache": true,
+    "journal": false,
+    "cpu_pages": 0
+  },
+  "initial": {
+    "active": 0,
+    "cancelled": 0,
+    "completed": 0,
+    "ingress_waiting": 0,
+    "recent_admissions": [],
+    "healthy": true,
+    "replicas": [
+      {
+        "waiting": 0,
+        "running": 0,
+        "healthy": true,
+        "failure": null,
+        "completed": 0,
+        "pinned": 0,
+        "free": 16
+      }
+    ]
+  },
+  "empty_hash_entries": 0,
+  "worker_pid": 2015029,
+  "start_unix_ns": 1796226272155762915,
+  "folder": "rounds/r3-rate8-B",
+  "client_command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-Bs",
+    "-m",
+    "experiments.http_slo_load",
+    "run",
+    "--url",
+    "http://127.0.0.1:42991",
+    "--trace",
+    "/data/optics/JD/SN/http-long-output-4MbNZF9i/data/trace.json",
+    "--rate",
+    "8",
+    "--arm",
+    "B",
+    "--round",
+    "3",
+    "--output",
+    "/data/optics/JD/SN/http-long-output-4MbNZF9i/data/rounds/r3-rate8-B/client.json"
+  ],
+  "end_unix_ns": 1796226284102360738,
+  "final": {
+    "active": 0,
+    "cancelled": 0,
+    "completed": 68,
+    "ingress_waiting": 0,
+    "recent_admissions": [],
+    "healthy": true,
+    "replicas": [
+      {
+        "waiting": 0,
+        "running": 0,
+        "healthy": true,
+        "failure": null,
+        "completed": 68,
+        "pinned": 0,
+        "free": 16
+      }
+    ]
+  },
+  "steps_including_warmup": 467,
+  "peak_step_tokens": 128
+}

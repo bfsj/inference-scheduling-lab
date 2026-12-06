@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-Bs",
+    "-m",
+    "experiments.run_http_slo",
+    "--output",
+    "data",
+    "--trace",
+    "data/trace.json",
+    "--protocol",
+    "data/protocol.json",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--nano",
+    "pinned"
+  ],
+  "device": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "start_ns": 1796222800399343328,
+  "period_s": 0.05,
+  "required_quiet_s": 15,
+  "baseline_timeout_s": 50,
+  "monitor_pid": 2001070,
+  "child_start_ns": 1796222815453939339,
+  "child_pid": 2001467,
+  "child_stop_observed_ns": 1796223829650599275,
+  "end_ns": 1796223832653844157,
+  "blocker": null,
+  "exit_code": 0
+}

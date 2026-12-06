@@ -1,5 +1,6 @@
 """One independent Qwen3 replica. Uses nano-vLLM's real prefill/decode kernels."""
 
+import os
 import traceback
 
 import torch
@@ -48,7 +49,8 @@ def worker(conn, device, model, pages):
         props = torch.cuda.get_device_properties(device)
         conn.send(("ready", {"device": device, "gpu": props.name, "torch": str(torch.__version__),
                              "dtype": str(config.hf_config.dtype),
-                             "kv_bytes": runner.kv_cache.nbytes}))
+                             "kv_bytes": runner.kv_cache.nbytes, "worker_pid": os.getpid(),
+                             "max_model_len": config.max_model_len}))
         while True:
             message = conn.recv()
             if message is None:
