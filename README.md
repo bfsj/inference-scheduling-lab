@@ -8,6 +8,12 @@ Inference Scheduling Lab 用固定的请求轨迹和 KV 页预算，对比 LLM �
 
 固定 16 条长流和 48 条短请求后，每秒 8 条时，原调度下三轮长流出现过超过 100 ms 停顿的条数中位数为 15/16，decode 优先为 0/16。对应的固定后继短请求首 token P95 同轮差中位数仅缩短 1.75 ms。不同速率、等待群体和输出长度分别报告。[长输出结果与客户端时间戳](results/http-long-output/README.md)
 
+## 哪些 KV 页值得写到主机内存
+
+同样把完整前缀页换到主机内存，比较全换出、按近期复用选择性换出和关闭主机缓存。两张 RTX 4090 上回放 Mooncake conversation 的固定首窗，相对全换出，选择性策略每轮少写 38.32 GiB，回访首 token P95 的四轮配对差中位数为 −1.593 秒。该窗两种策略均未从主机读回页，38 个到达均未达标。toolagent 首窗的延迟差有正有负，自建工单的两档页预算下则均变慢。[三种负载逐轮结果](results/selective-spill/README.md) · [四槽试留复测](results/trial-spill/README.md)
+
+单卡恢复实验按页核对 K/V 字节与模型选词；双卡附录同时改变路由与缓存容量。公开仓库保留冻结窗口、输入指纹和派生账本。运行 `python -B -m checks.replay_mooncake_sources` 可从固定上游版本重建两份完整账本，已有 JSONL 原件可通过 `--cache DIR` 离线核对。[单卡页恢复](results/cpu-prefix-tier/README.md) · [双卡容量附录](results/capacity-tiered/README.md) · [源数据与选窗](results/selective-spill/trace/README.md)
+
 ## 快速开始
 
 在仓库根目录运行，只需 Python 3.10+ 和标准库。

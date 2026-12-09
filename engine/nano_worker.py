@@ -11,6 +11,7 @@ from nanovllm.models.qwen3 import Qwen3ForCausalLM
 from nanovllm.utils.loader import load_model
 
 from engine.chunked_prefill import DecodeQuery
+from engine.worker_pages import WorkerPageStore
 
 
 class ReplicaRunner(ModelRunner):
@@ -42,27 +43,41 @@ class ReplicaRunner(ModelRunner):
             torch.set_default_dtype(previous)
 
 
-def worker(conn, device, model, pages):
+def worker(conn, device, model, pages, max_model_len=1024):
     try:
-        config = Config(model, max_num_batched_tokens=4096, max_model_len=1024, max_num_seqs=16)
+        config = Config(model, max_num_batched_tokens=4096, max_model_len=max_model_len, max_num_seqs=16)
         runner = ReplicaRunner(config, device, pages)
+        cpu_pages = WorkerPageStore(runner.kv_cache)
         props = torch.cuda.get_device_properties(device)
         conn.send(("ready", {"device": device, "gpu": props.name, "torch": str(torch.__version__),
                              "dtype": str(config.hf_config.dtype),
-                             "kv_bytes": runner.kv_cache.nbytes, "worker_pid": os.getpid(),
-                             "max_model_len": config.max_model_len}))
+                             "kv_bytes": runner.kv_cache.nbytes, "max_model_len": config.max_model_len,
+                             "worker_pid": os.getpid()}))
         while True:
             message = conn.recv()
             if message is None:
                 break
-            seqs, prefill = message
+            if message[0] == "prefix_pages":
+                conn.send(("page_ack", cpu_pages.handle(message)))
+                continue
+            audited = message[0] == "audited_batch"
+            if audited:
+                _, seqs, prefill = message
+                cached = [s.num_cached_tokens for s in seqs]
+                tables = [s.block_table[:n // runner.block_size] for s, n in zip(seqs, cached)]
+            else:
+                seqs, prefill = message
             for seq in seqs:
                 seq.temperature = 1.0
             if prefill and not seqs[0].token_ids:
                 # Decode rows lead mixed batches. Their IPC representation has
                 # last_token only; K/V for earlier positions is already paged.
                 seqs = [s if s.token_ids else DecodeQuery(s) for s in seqs]
-            conn.send(("tokens", runner.run(seqs, prefill)))
+            ids = runner.run(seqs, prefill)
+            if audited:
+                conn.send(("audited_tokens", dict(ids=ids, cached_tokens=cached, cached_page_ids=tables)))
+            else:
+                conn.send(("tokens", ids))
     except BaseException:
         conn.send(("error", traceback.format_exc()))
     finally:

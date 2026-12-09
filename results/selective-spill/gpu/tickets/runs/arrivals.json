@@ -1,0 +1,898 @@
+[
+  {
+    "id": 0,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": 6,
+    "turn": 0
+  },
+  {
+    "id": 1,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 2,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": 10,
+    "turn": 0
+  },
+  {
+    "id": 3,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 4,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": 14,
+    "turn": 0
+  },
+  {
+    "id": 5,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 6,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": 9,
+    "turn": 0
+  },
+  {
+    "id": 7,
+    "arrival_ms": 0.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 8,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": 3,
+    "turn": 0
+  },
+  {
+    "id": 9,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 10,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": 7,
+    "turn": 0
+  },
+  {
+    "id": 11,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 12,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": 0,
+    "turn": 0
+  },
+  {
+    "id": 13,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 14,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": 1,
+    "turn": 0
+  },
+  {
+    "id": 15,
+    "arrival_ms": 222.22222222222223,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 16,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": 11,
+    "turn": 0
+  },
+  {
+    "id": 17,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 18,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": 8,
+    "turn": 0
+  },
+  {
+    "id": 19,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 20,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": 2,
+    "turn": 0
+  },
+  {
+    "id": 21,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 22,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": 15,
+    "turn": 0
+  },
+  {
+    "id": 23,
+    "arrival_ms": 444.44444444444446,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 24,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": 5,
+    "turn": 0
+  },
+  {
+    "id": 25,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 26,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": 4,
+    "turn": 0
+  },
+  {
+    "id": 27,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 28,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": 12,
+    "turn": 0
+  },
+  {
+    "id": 29,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 30,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": 13,
+    "turn": 0
+  },
+  {
+    "id": 31,
+    "arrival_ms": 666.6666666666666,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 32,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": 11,
+    "turn": 1
+  },
+  {
+    "id": 33,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 34,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": 8,
+    "turn": 1
+  },
+  {
+    "id": 35,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 36,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": 0,
+    "turn": 1
+  },
+  {
+    "id": 37,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 38,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": 6,
+    "turn": 1
+  },
+  {
+    "id": 39,
+    "arrival_ms": 888.8888888888889,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 40,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": 9,
+    "turn": 1
+  },
+  {
+    "id": 41,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 42,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": 3,
+    "turn": 1
+  },
+  {
+    "id": 43,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 44,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": 7,
+    "turn": 1
+  },
+  {
+    "id": 45,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 46,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": 12,
+    "turn": 1
+  },
+  {
+    "id": 47,
+    "arrival_ms": 1111.111111111111,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 48,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": 4,
+    "turn": 1
+  },
+  {
+    "id": 49,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 50,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": 1,
+    "turn": 1
+  },
+  {
+    "id": 51,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 52,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": 13,
+    "turn": 1
+  },
+  {
+    "id": 53,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 54,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": 15,
+    "turn": 1
+  },
+  {
+    "id": 55,
+    "arrival_ms": 1333.3333333333333,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 56,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": 2,
+    "turn": 1
+  },
+  {
+    "id": 57,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 58,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": 14,
+    "turn": 1
+  },
+  {
+    "id": 59,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 60,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": 5,
+    "turn": 1
+  },
+  {
+    "id": 61,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 62,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": 10,
+    "turn": 1
+  },
+  {
+    "id": 63,
+    "arrival_ms": 1555.5555555555557,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 64,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": 7,
+    "turn": 2
+  },
+  {
+    "id": 65,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 66,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": 4,
+    "turn": 2
+  },
+  {
+    "id": 67,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 68,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": 9,
+    "turn": 2
+  },
+  {
+    "id": 69,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 70,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": 6,
+    "turn": 2
+  },
+  {
+    "id": 71,
+    "arrival_ms": 1777.7777777777778,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 72,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": 0,
+    "turn": 2
+  },
+  {
+    "id": 73,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 74,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": 2,
+    "turn": 2
+  },
+  {
+    "id": 75,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 76,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": 12,
+    "turn": 2
+  },
+  {
+    "id": 77,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 78,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": 5,
+    "turn": 2
+  },
+  {
+    "id": 79,
+    "arrival_ms": 2000.0,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 80,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": 11,
+    "turn": 2
+  },
+  {
+    "id": 81,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 82,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": 3,
+    "turn": 2
+  },
+  {
+    "id": 83,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 84,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": 14,
+    "turn": 2
+  },
+  {
+    "id": 85,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 86,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": 13,
+    "turn": 2
+  },
+  {
+    "id": 87,
+    "arrival_ms": 2222.222222222222,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 88,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": 10,
+    "turn": 2
+  },
+  {
+    "id": 89,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 90,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": 15,
+    "turn": 2
+  },
+  {
+    "id": 91,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 92,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": 8,
+    "turn": 2
+  },
+  {
+    "id": 93,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 94,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": 1,
+    "turn": 2
+  },
+  {
+    "id": 95,
+    "arrival_ms": 2444.4444444444443,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 96,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": 13,
+    "turn": 3
+  },
+  {
+    "id": 97,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 98,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": 6,
+    "turn": 3
+  },
+  {
+    "id": 99,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 100,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": 2,
+    "turn": 3
+  },
+  {
+    "id": 101,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 102,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": 10,
+    "turn": 3
+  },
+  {
+    "id": 103,
+    "arrival_ms": 2666.6666666666665,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 104,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": 11,
+    "turn": 3
+  },
+  {
+    "id": 105,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 106,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": 8,
+    "turn": 3
+  },
+  {
+    "id": 107,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 108,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": 15,
+    "turn": 3
+  },
+  {
+    "id": 109,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 110,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": 0,
+    "turn": 3
+  },
+  {
+    "id": 111,
+    "arrival_ms": 2888.8888888888887,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 112,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": 7,
+    "turn": 3
+  },
+  {
+    "id": 113,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 114,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": 14,
+    "turn": 3
+  },
+  {
+    "id": 115,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 116,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": 3,
+    "turn": 3
+  },
+  {
+    "id": 117,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 118,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": 5,
+    "turn": 3
+  },
+  {
+    "id": 119,
+    "arrival_ms": 3111.1111111111113,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 120,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": 4,
+    "turn": 3
+  },
+  {
+    "id": 121,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 122,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": 9,
+    "turn": 3
+  },
+  {
+    "id": 123,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 124,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": 12,
+    "turn": 3
+  },
+  {
+    "id": 125,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  },
+  {
+    "id": 126,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": 1,
+    "turn": 3
+  },
+  {
+    "id": 127,
+    "arrival_ms": 3333.3333333333335,
+    "accepted": true,
+    "session": null,
+    "turn": null
+  }
+]

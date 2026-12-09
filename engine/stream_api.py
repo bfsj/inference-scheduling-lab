@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import itertools
 import json
+from collections import deque
 from contextlib import ExitStack
 from time import monotonic
 
@@ -16,15 +17,25 @@ from tokenizers.decoders import DecodeStream
 from transformers import AutoTokenizer
 
 from engine.cache_policy import ServingScheduler
-from experiments.replica_bench import PAGE, receive, replicas, route_request
+from experiments.replica_bench import PAGE, Ingress, acknowledge_admission, receive, replicas
 
 
 class Service:
     def __init__(self, config, size, infer, router="work", limit=128, *,
-                 chunk_budget=None, prefix_cache=True):
+                 chunk_budget=None, prefix_cache=True, cpu_pages=0, cache_exchange=None,
+                 spill_policy="all", spill_window=32):
         self.config = config
         self.schedulers = [ServingScheduler(config, True, chunk_budget, prefix_cache=prefix_cache)
                            for _ in range(size)]
+        if cpu_pages < 0 or (cpu_pages and (cache_exchange is None or not prefix_cache)):
+            raise ValueError("CPU prefix pages require GPU prefix caching and a worker exchange")
+        if cpu_pages:
+            from engine.cpu_prefix_cache import install_cpu_cache
+            for lane, scheduler in enumerate(self.schedulers):
+                install_cpu_cache(scheduler, cpu_pages, lambda cmd, i=lane: cache_exchange(i, cmd),
+                                  spill_policy=spill_policy, spill_window=spill_window)
+        self.ingress = Ingress(router)
+        self.admissions = deque(maxlen=64)
         self.wake = [asyncio.Event() for _ in range(size)]
         self.active = {}
         self.inflight = set()
@@ -46,22 +57,26 @@ class Service:
                                             PAGE*self.config.num_kvcache_blocks):
             raise web.HTTPBadRequest(text="prompt and output limit exceed context budget")
         rid = next(self.ids)
-        prefix = ids[:PAGE]
-        candidates = [self.schedulers[i] for i in lanes]
-        loads = [len(s.waiting)+len(s.running) for s in candidates]
-        index = route_request(self.router, rid, loads, candidates, prefix,
-                              BlockManager.compute_hash(prefix), len(ids))
-        lane = lanes[index]
         seq = Sequence(ids, SamplingParams(max_tokens=maximum))
-        seq.rid, seq.lane, seq.arrival = rid, lane, monotonic()
+        seq.rid, seq.lane, seq.arrival = rid, None, monotonic()
+        seq.route_key = BlockManager.compute_hash(ids[:PAGE])
         seq.stream = asyncio.Queue(maxsize=maximum+2)
         seq.cancelled = False
         self.active[rid] = seq
-        self.schedulers[lane].add(seq)
-        self.wake[lane].set()
+        for placed in self.ingress.put(seq, self.schedulers, lanes):
+            self.wake[placed.lane].set()
         return seq
 
+    def assign_waiters(self):
+        lanes = [i for i, failure in enumerate(self.failures) if failure is None]
+        for seq in self.ingress.drain(self.schedulers, lanes):
+            self.wake[seq.lane].set()
+
     def discard(self, seq):
+        if seq.lane is None:
+            self.ingress.waiting.remove(seq)
+            self.active.pop(seq.rid, None)
+            return
         scheduler = self.schedulers[seq.lane]
         for queue in (scheduler.waiting, scheduler.running):
             if seq in queue:
@@ -79,6 +94,7 @@ class Service:
         # The device may still be writing into the block table for this batch.
         if rid not in self.inflight:
             self.discard(seq)
+            self.assign_waiters()
 
     async def loop(self, lane):
         scheduler = self.schedulers[lane]
@@ -91,7 +107,17 @@ class Service:
                 batch, prefill = scheduler.schedule()
                 self.inflight.update(s.rid for s in batch)
                 before = [s.num_completion_tokens for s in batch]
-                ids = await self.infer(lane, batch, prefill)
+                reply = await self.infer(lane, batch, prefill)
+                if isinstance(reply, dict):
+                    ids = reply["ids"]
+                    for row, seq in enumerate(batch):
+                        first = not hasattr(seq, "admission_record")
+                        acknowledge_admission(seq, reply, row, PAGE)
+                        if first and hasattr(seq, "admission_record"):
+                            self.admissions.append(dict(id=seq.rid, lane=lane, route=seq.route_decision,
+                                                        **seq.admission_record))
+                else:
+                    ids = reply
                 if len(ids) != len(batch):
                     raise RuntimeError("incomplete batch from worker")
                 scheduler.postprocess(batch, ids, prefill)
@@ -108,17 +134,24 @@ class Service:
                         self.lane_completed[lane] += 1
                         reason = "eos" if seq.last_token == scheduler.eos else "length"
                         seq.stream.put_nowait(("done", reason))
+                self.assign_waiters()
         except Exception as exc:
             self.failures[lane] = type(exc).__name__
+            if hasattr(scheduler.block_manager, "invalidate"):
+                scheduler.block_manager.invalidate()
         finally:
             for seq in list(self.active.values()):
-                if seq.lane == lane:
+                if seq.lane == lane or (seq.lane is None and
+                                        (self.closing or all(self.failures))):
                     seq.stream.put_nowait(("error", "worker unavailable"))
                     self.inflight.discard(seq.rid)
                     self.discard(seq)
+            if not self.closing:
+                self.assign_waiters()
 
     def metrics(self):
         return dict(active=len(self.active), cancelled=self.cancelled, completed=self.completed,
+                    ingress_waiting=len(self.ingress.waiting), recent_admissions=list(self.admissions),
                     healthy=any(f is None for f in self.failures) and not self.closing, replicas=[
                         dict(waiting=len(s.waiting), running=len(s.running),
                              healthy=failure is None, failure=failure, completed=completed,
@@ -214,6 +247,10 @@ def main():
     parser.add_argument("--journal", help="SQLite path for durable SSE event IDs and cursor replay")
     parser.add_argument("--chunk-budget", type=int, help="decode-first mixed-step token budget")
     parser.add_argument("--disable-prefix-cache", action="store_true")
+    parser.add_argument("--router", choices=("work", "capacity", "least", "affinity", "rr"), default="work")
+    parser.add_argument("--cpu-pages", type=int, default=0, help="host prefix page slots per worker")
+    parser.add_argument("--spill-policy", choices=("all", "selective", "trial"), default="all")
+    parser.add_argument("--spill-window", type=int, default=32, help="accepted logical requests per replica")
     args = parser.parse_args()
     if len(set(args.devices)) != len(args.devices) or min(args.devices) < 0 or args.pages < 4:
         parser.error("distinct GPU indices and at least four pages required")
@@ -223,6 +260,8 @@ def main():
     cfg.eos = tok.eos_token_id
     if args.chunk_budget is not None and not 1 <= args.chunk_budget <= cfg.max_num_batched_tokens:
         parser.error("--chunk-budget must fit within max_num_batched_tokens")
+    if args.cpu_pages < 0 or (args.cpu_pages and args.disable_prefix_cache):
+        parser.error("--cpu-pages must be non-negative and requires prefix caching")
     with ExitStack() as stack:
         journal = None
         if args.journal:
@@ -231,14 +270,18 @@ def main():
             stack.callback(journal.close)
         conns, _ = stack.enter_context(replicas(args.devices, args.model, args.pages))
         def exchange(i, batch, prefill):
-            conns[i].send((batch, prefill))
+            audited = args.router == "capacity" or bool(args.cpu_pages)
+            conns[i].send(("audited_batch", batch, prefill) if audited else (batch, prefill))
             if not conns[i].poll(60):
                 raise TimeoutError("worker batch timeout")
-            return receive(conns[i], "tokens")
+            return receive(conns[i], "audited_tokens" if audited else "tokens")
         async def infer(i, batch, prefill):
             return await asyncio.to_thread(exchange, i, batch, prefill)
-        service = Service(cfg, len(conns), infer, chunk_budget=args.chunk_budget,
-                          prefix_cache=not args.disable_prefix_cache)
+        from engine.cpu_prefix_cache import worker_exchange
+        service = Service(cfg, len(conns), infer, router=args.router, chunk_budget=args.chunk_budget,
+                          prefix_cache=not args.disable_prefix_cache, cpu_pages=args.cpu_pages,
+                          spill_policy=args.spill_policy, spill_window=args.spill_window,
+                          cache_exchange=lambda i, cmd: worker_exchange(conns[i], cmd))
         web.run_app(application(service, tok, journal), host="127.0.0.1", port=args.port,
                     handler_cancellation=True)
 

@@ -1,0 +1,306 @@
+[
+  {
+    "id": 1,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 6758,
+    "output_length": 500,
+    "reason": null
+  },
+  {
+    "id": 2,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 7322,
+    "output_length": 490,
+    "reason": null
+  },
+  {
+    "id": 3,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 7236,
+    "output_length": 794,
+    "reason": null
+  },
+  {
+    "id": 4,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 2290,
+    "output_length": 316,
+    "reason": null
+  },
+  {
+    "id": 5,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 6760,
+    "output_length": 3,
+    "reason": null
+  },
+  {
+    "id": 6,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 4834,
+    "output_length": 173,
+    "reason": null
+  },
+  {
+    "id": 7,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 23141,
+    "output_length": 453,
+    "reason": null
+  },
+  {
+    "id": 8,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 26888,
+    "output_length": 458,
+    "reason": null
+  },
+  {
+    "id": 9,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 10498,
+    "output_length": 402,
+    "reason": null
+  },
+  {
+    "id": 10,
+    "arrival_ms": 0,
+    "accepted": true,
+    "input_length": 17450,
+    "output_length": 610,
+    "reason": null
+  },
+  {
+    "id": 11,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 13544,
+    "output_length": 71,
+    "reason": null
+  },
+  {
+    "id": 12,
+    "arrival_ms": 3000,
+    "accepted": false,
+    "input_length": 87169,
+    "output_length": 402,
+    "reason": "outside frozen positive/context bounds"
+  },
+  {
+    "id": 13,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 6324,
+    "output_length": 548,
+    "reason": null
+  },
+  {
+    "id": 14,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 2012,
+    "output_length": 354,
+    "reason": null
+  },
+  {
+    "id": 15,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 7324,
+    "output_length": 14,
+    "reason": null
+  },
+  {
+    "id": 16,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 9418,
+    "output_length": 145,
+    "reason": null
+  },
+  {
+    "id": 17,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 915,
+    "output_length": 355,
+    "reason": null
+  },
+  {
+    "id": 18,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 12846,
+    "output_length": 466,
+    "reason": null
+  },
+  {
+    "id": 19,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 20506,
+    "output_length": 929,
+    "reason": null
+  },
+  {
+    "id": 20,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 16609,
+    "output_length": 349,
+    "reason": null
+  },
+  {
+    "id": 21,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 26353,
+    "output_length": 370,
+    "reason": null
+  },
+  {
+    "id": 22,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 6059,
+    "output_length": 475,
+    "reason": null
+  },
+  {
+    "id": 23,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 5954,
+    "output_length": 420,
+    "reason": null
+  },
+  {
+    "id": 24,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 11339,
+    "output_length": 848,
+    "reason": null
+  },
+  {
+    "id": 25,
+    "arrival_ms": 3000,
+    "accepted": true,
+    "input_length": 15172,
+    "output_length": 80,
+    "reason": null
+  },
+  {
+    "id": 26,
+    "arrival_ms": 3000,
+    "accepted": false,
+    "input_length": 45922,
+    "output_length": 265,
+    "reason": "outside frozen positive/context bounds"
+  },
+  {
+    "id": 27,
+    "arrival_ms": 5999,
+    "accepted": true,
+    "input_length": 1053,
+    "output_length": 26,
+    "reason": null
+  },
+  {
+    "id": 28,
+    "arrival_ms": 5999,
+    "accepted": true,
+    "input_length": 5710,
+    "output_length": 745,
+    "reason": null
+  },
+  {
+    "id": 29,
+    "arrival_ms": 5999,
+    "accepted": true,
+    "input_length": 7238,
+    "output_length": 11,
+    "reason": null
+  },
+  {
+    "id": 30,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 10355,
+    "output_length": 584,
+    "reason": null
+  },
+  {
+    "id": 31,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 1477,
+    "output_length": 615,
+    "reason": null
+  },
+  {
+    "id": 32,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 15366,
+    "output_length": 344,
+    "reason": null
+  },
+  {
+    "id": 33,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 3806,
+    "output_length": 309,
+    "reason": null
+  },
+  {
+    "id": 34,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 8772,
+    "output_length": 1,
+    "reason": null
+  },
+  {
+    "id": 35,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 26156,
+    "output_length": 238,
+    "reason": null
+  },
+  {
+    "id": 36,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 16635,
+    "output_length": 449,
+    "reason": null
+  },
+  {
+    "id": 37,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 2293,
+    "output_length": 31,
+    "reason": null
+  },
+  {
+    "id": 38,
+    "arrival_ms": 9000,
+    "accepted": true,
+    "input_length": 1110,
+    "output_length": 240,
+    "reason": null
+  }
+]

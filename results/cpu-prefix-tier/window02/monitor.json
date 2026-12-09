@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-Bs",
+    "-m",
+    "experiments.cpu_prefix_probe",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--rounds",
+    "6",
+    "--output",
+    "data02"
+  ],
+  "device": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "start_ns": 1796203402525345870,
+  "period_s": 0.05,
+  "required_quiet_s": 15,
+  "baseline_timeout_s": 50,
+  "monitor_pid": 1917250,
+  "child_start_ns": 1796203417578587873,
+  "child_pid": 1917429,
+  "child_stop_observed_ns": 1796203445425437711,
+  "end_ns": 1796203448479300697,
+  "blocker": null,
+  "exit_code": 0
+}

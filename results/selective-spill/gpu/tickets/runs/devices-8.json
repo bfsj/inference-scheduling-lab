@@ -1,0 +1,20 @@
+[
+  {
+    "device": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.11.0+cu128",
+    "dtype": "torch.bfloat16",
+    "kv_bytes": 301989888,
+    "max_model_len": 1024,
+    "worker_pid": 1941580
+  },
+  {
+    "device": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.11.0+cu128",
+    "dtype": "torch.bfloat16",
+    "kv_bytes": 301989888,
+    "max_model_len": 1024,
+    "worker_pid": 1941581
+  }
+]

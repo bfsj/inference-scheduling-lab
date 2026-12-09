@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 from zipfile import ZipFile
 
@@ -68,6 +69,31 @@ def main():
         run(root, "-m", "checks.check_routing_probe")
         run(root, "-m", "checks.check_cache_repeat")
         run(root, "-m", "checks.check_output_consistency")
+        run(root, "-m", "checks.check_cpu_prefix", "results/cpu-prefix-tier/data02")
+        tiered = root / "results/capacity-tiered"
+        for entry in (tiered / "release-sha256.txt").read_text().splitlines():
+            digest, name = entry.split(maxsplit=1)
+            if hashlib.sha256((tiered / name).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Tiered replay file changed: {name}")
+        with ZipFile(tiered / "joint-gpu.zip") as archive:
+            archive.extractall(tiered / "rerun")
+        env = json.loads((tiered / "rerun/joint/environment.json").read_bytes())
+        with tarfile.open(tiered / "measured-sources.tar.gz") as measured:
+            for name, digest in env["source_sha256"].items():
+                if hashlib.sha256(measured.extractfile(name).read()).hexdigest() != digest:
+                    raise ValueError(f"Tiered replay measured source changed: {name}")
+        run(root, "-m", "checks.check_tiered_study", "results/capacity-tiered/rerun/joint",
+            "--expect", "results/capacity-tiered/summary.json")
+        run(root, "-m", "unittest", "tests.test_spill_trace_replay", "tests.test_mooncake_trace")
+        gpu = "results/selective-spill/gpu"
+        run(root, "-m", "checks.check_selective_gpu", gpu)
+        run(root, "-m", "checks.check_spill_argmax", *(f"{gpu}/{name}" for name in
+                                                       ("tickets", "conversation", "toolagent")))
+        run(root, "-m", "checks.compare_spill_gpu", "results/selective-spill")
+        run(root, "-m", "checks.check_trial_gpu", "results/trial-spill/gpu")
+        run(root, "-m", "checks.check_trial_revisits", "results/trial-spill")
+        probe = "results/trial-spill/byte-probe"
+        run(root, f"{probe}/probe.py", "--verify", f"{probe}/record.json")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2006 @@
+[
+  {
+    "dataset": "conversation",
+    "trial": 1,
+    "arm": "all",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1090
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 91001.0134880431
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 89109.68114202842
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 1244
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1089
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 1
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 1,
+    "arm": "off",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89773.5286639072
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87475.0714560505
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 1,
+    "arm": "selective",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89363.48016816191
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87542.39048319869
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 2,
+    "arm": "all",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1090
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 90939.52800310217
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 89040.39264912717
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 1244
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1089
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 1
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 2,
+    "arm": "off",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89323.41625518166
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87363.3020799607
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 2,
+    "arm": "selective",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89402.23799599335
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87551.80766899139
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 3,
+    "arm": "all",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1090
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 90929.87185902894
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 89066.14000303671
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 1244
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1089
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 1
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 3,
+    "arm": "off",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89332.3711459525
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87328.10602686368
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 3,
+    "arm": "selective",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89393.67092796601
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87483.81194705144
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 4,
+    "arm": "all",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1090
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 91995.41301093996
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 88515.19780699164
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 1244
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 1089
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 1
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 4,
+    "arm": "off",
+    "completed": 36,
+    "reassigned_vs_serial": 22,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 211,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 180686,
+        "output_tokens": 7545,
+        "last_token_ms": 75504.69392887317
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          13,
+          16,
+          19,
+          21,
+          25,
+          32,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 169857,
+        "output_tokens": 5671,
+        "last_token_ms": 101904.44740885869
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "conversation",
+    "trial": 4,
+    "arm": "selective",
+    "completed": 36,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 188,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13,
+          16,
+          19,
+          21,
+          25,
+          29,
+          30,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "actual_prefill_tokens": 182834,
+        "output_tokens": 5432,
+        "last_token_ms": 89308.46542003565
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          32,
+          35
+        ],
+        "actual_prefill_tokens": 167452,
+        "output_tokens": 7784,
+        "last_token_ms": 87526.35664120317
+      }
+    ],
+    "serial": {
+      "gpu_hits": 70,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 68,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": 0,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 1,
+    "arm": "all",
+    "completed": 35,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 7,
+      "stores": 821
+    },
+    "actual_all_gpu_hits": 287,
+    "actual_all_restores": 8,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 147350,
+        "output_tokens": 3882,
+        "last_token_ms": 75332.78948999941
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 135907,
+        "output_tokens": 5940,
+        "last_token_ms": 75310.09278004058
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 854
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 19,
+      "stores": 812
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": -12,
+      "stores": 9
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 1,
+    "arm": "off",
+    "completed": 35,
+    "reassigned_vs_serial": 19,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 118,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 285,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 138346,
+        "output_tokens": 4907,
+        "last_token_ms": 66440.28433901258
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 153468,
+        "output_tokens": 4915,
+        "last_token_ms": 89452.35308399424
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -32,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 1,
+    "arm": "selective",
+    "completed": 35,
+    "reassigned_vs_serial": 19,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 118,
+      "restores": 34,
+      "stores": 60
+    },
+    "actual_all_gpu_hits": 285,
+    "actual_all_restores": 34,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 132350,
+        "output_tokens": 4907,
+        "last_token_ms": 64995.297581888735
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 150908,
+        "output_tokens": 4915,
+        "last_token_ms": 89486.01080011576
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 24
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 10,
+      "stores": 60
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -32,
+      "restores": 24,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 2,
+    "arm": "all",
+    "completed": 35,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 7,
+      "stores": 821
+    },
+    "actual_all_gpu_hits": 287,
+    "actual_all_restores": 8,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 147350,
+        "output_tokens": 3882,
+        "last_token_ms": 75214.76461808197
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 135907,
+        "output_tokens": 5940,
+        "last_token_ms": 74967.21490798518
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 854
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 19,
+      "stores": 812
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": -12,
+      "stores": 9
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 2,
+    "arm": "off",
+    "completed": 35,
+    "reassigned_vs_serial": 19,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 309,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 138855,
+        "output_tokens": 4706,
+        "last_token_ms": 65920.79181200825
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 146814,
+        "output_tokens": 5116,
+        "last_token_ms": 87915.94268381596
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 2,
+    "arm": "selective",
+    "completed": 35,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 10,
+      "stores": 68
+    },
+    "actual_all_gpu_hits": 287,
+    "actual_all_restores": 10,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 149142,
+        "output_tokens": 3882,
+        "last_token_ms": 74209.25377891399
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 133603,
+        "output_tokens": 5940,
+        "last_token_ms": 73273.47420086153
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 24
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 10,
+      "stores": 68
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 3,
+    "arm": "all",
+    "completed": 35,
+    "reassigned_vs_serial": 19,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 7,
+      "stores": 822
+    },
+    "actual_all_gpu_hits": 309,
+    "actual_all_restores": 9,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 136807,
+        "output_tokens": 4706,
+        "last_token_ms": 66832.18578901142
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 146558,
+        "output_tokens": 5116,
+        "last_token_ms": 89330.14351595193
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 854
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 19,
+      "stores": 812
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": -12,
+      "stores": 10
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 3,
+    "arm": "off",
+    "completed": 35,
+    "reassigned_vs_serial": 19,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 309,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 138855,
+        "output_tokens": 4706,
+        "last_token_ms": 65966.37160796672
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 146814,
+        "output_tokens": 5116,
+        "last_token_ms": 87343.0092909839
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 3,
+    "arm": "selective",
+    "completed": 35,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 10,
+      "stores": 68
+    },
+    "actual_all_gpu_hits": 287,
+    "actual_all_restores": 10,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 149142,
+        "output_tokens": 3882,
+        "last_token_ms": 74283.7953818962
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 133603,
+        "output_tokens": 5940,
+        "last_token_ms": 73262.59572990239
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 24
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 10,
+      "stores": 68
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 4,
+    "arm": "all",
+    "completed": 35,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 7,
+      "stores": 821
+    },
+    "actual_all_gpu_hits": 287,
+    "actual_all_restores": 8,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 147350,
+        "output_tokens": 3882,
+        "last_token_ms": 75248.9222609438
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 135907,
+        "output_tokens": 5940,
+        "last_token_ms": 74959.13120592013
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 854
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 19,
+      "stores": 812
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": -12,
+      "stores": 9
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 4,
+    "arm": "off",
+    "completed": 35,
+    "reassigned_vs_serial": 19,
+    "extra_worker_admissions": 3,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 118,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_all_gpu_hits": 285,
+    "actual_all_restores": 0,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 138346,
+        "output_tokens": 4907,
+        "last_token_ms": 65995.15689583495
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 153468,
+        "output_tokens": 4915,
+        "last_token_ms": 88849.84035487287
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 0
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 0,
+      "stores": 0
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -32,
+      "restores": 0,
+      "stores": 0
+    }
+  },
+  {
+    "dataset": "toolagent",
+    "trial": 4,
+    "arm": "selective",
+    "completed": 35,
+    "reassigned_vs_serial": 18,
+    "extra_worker_admissions": 2,
+    "actual_first_hits_and_total_stores": {
+      "gpu_hits": 142,
+      "restores": 10,
+      "stores": 68
+    },
+    "actual_all_gpu_hits": 287,
+    "actual_all_restores": 10,
+    "worker_lanes": [
+      {
+        "lane": 0,
+        "requests": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          12,
+          14,
+          15,
+          16,
+          21,
+          23,
+          25,
+          26,
+          28,
+          30,
+          32,
+          36
+        ],
+        "actual_prefill_tokens": 149142,
+        "output_tokens": 3882,
+        "last_token_ms": 74282.80022903346
+      },
+      {
+        "lane": 1,
+        "requests": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19,
+          20,
+          22,
+          24,
+          27,
+          29,
+          31,
+          33,
+          34,
+          35
+        ],
+        "actual_prefill_tokens": 133603,
+        "output_tokens": 5940,
+        "last_token_ms": 73623.31038201228
+      }
+    ],
+    "serial": {
+      "gpu_hits": 212,
+      "restores": 0,
+      "stores": 24
+    },
+    "serial_at_actual_lane_and_admission_order": {
+      "gpu_hits": 150,
+      "restores": 10,
+      "stores": 68
+    },
+    "actual_minus_aligned": {
+      "gpu_hits": -8,
+      "restores": 0,
+      "stores": 0
+    }
+  }
+]

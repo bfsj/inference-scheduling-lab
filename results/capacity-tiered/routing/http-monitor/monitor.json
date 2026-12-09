@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-B",
+    "-m",
+    "experiments.http_capacity_smoke",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--out",
+    "http-capacity.json"
+  ],
+  "device": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "start_ns": 1796203485093686485,
+  "period_s": 0.05,
+  "required_quiet_s": 15,
+  "baseline_timeout_s": 50,
+  "monitor_pid": 1918890,
+  "child_start_ns": 1796203500139707957,
+  "child_pid": 1919263,
+  "child_stop_observed_ns": 1796203517450364717,
+  "end_ns": 1796203520454125199,
+  "blocker": null,
+  "exit_code": 0
+}

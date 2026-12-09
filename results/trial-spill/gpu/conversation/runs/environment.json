@@ -1,0 +1,108 @@
+{
+  "model": "Qwen3-4B",
+  "host": "quserver",
+  "python": "3.11.16",
+  "nano_commit": "bb823b3e06983d71485a8e1f23715ebd87d98ef8",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "triton": "3.6.0",
+    "flash-attn": "2.8.3.post1"
+  },
+  "visible_devices": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4,GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+  "gpu_pages": [
+    160
+  ],
+  "cpu_pages": 32,
+  "page_tokens": 256,
+  "step_budget": 128,
+  "ttft_target_ms": 250,
+  "max_gap_target_ms": 100,
+  "config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "source_sha256": {
+    "engine/__init__.py": "b0dd79e828070679d44111e6e6c7fb672c50d2059fb9a5a9efed21d93b58a6bc",
+    "engine/admission.py": "6263b01d3427478eb3bdc795a42bda7b0141981fb0de7523bb9b61e5b43cfb06",
+    "engine/cache_policy.py": "7ab03d1cc1f385446e104f36ea01e951920636a449d79b9d3a256aa69d91fdb1",
+    "engine/capacity_routing.py": "4c97132a15a94728c2dc6565dde6bc188ed8c46c06835c90097fea766ed79fa1",
+    "engine/chunked_prefill.py": "293f0cc609c867a69162291b5cd95ef98ab32629a16d7a6cb6a8e9e039b11baf",
+    "engine/cpu_prefix_cache.py": "ce68da3a241f7eee9a877830ce56cc60225bb4e6f6ea370563197f6b172ac432",
+    "engine/event_journal.py": "7e7ddf9877e75a11e73da43c00655b35451de26af7479c0a68502d0b6cbb5e71",
+    "engine/nano_worker.py": "24d7cedf7abd69d8e96952b0cb54a94e11cb19878d1c85c581b308fbb918d02e",
+    "engine/pd_worker.py": "bba8b9392a4ea17fa77cf5bc6af3dcf0029ffbbc615065cc6ffac56ac74fd704",
+    "engine/spill_policy.py": "80a3a20020c423937c44cac3225c62a1dd5178fe5bd1b0abda5e25a328cca408",
+    "engine/stream_api.py": "b4de254efb700f3be49911144e44dbc08638c5ed659eb1ab6baecf2733175132",
+    "engine/trial_pages.py": "4c678243362822ac15660327e997a846ff9fe55b855a89864051532324e01998",
+    "engine/worker_pages.py": "c0f61297a0851bbde2d6a76f1ff32826d225eb9ce9adb26a5bf3be9d1ce20a6a",
+    "engine/workload.py": "6292f5ef7da17368bdd3e399a5766426e2a9282c711415a5492ce4fe6985d49d",
+    "experiments/__init__.py": "28c426497dbaf7956a31ffb3b5899a92cda190a9bf9770eedbc955ff32775052",
+    "experiments/cache_factorial.py": "501928b8336099ecd90d54a28700467c7b5c8db8c2ed6ed6ea7843f2d191a3c9",
+    "experiments/capacity_study.py": "eb6de2a6d06e137c8c0d49cce7209ad3165370c9a54fd22e34e1d44341bdf435",
+    "experiments/cpu_prefix_probe.py": "9141733bd10ab90604160a5bfb0b004a4b6c4da938f7cb3c8fec313f1fba01bd",
+    "experiments/fault_lab_gateway.py": "58705ce982a261c36ffd0ffdba3301133370fa6c9206a3e2d2c028d5c2045531",
+    "experiments/fault_probe.py": "c4588aa4aec2b93b672d55c31ef1ea45cc480586bc712571fb4037ccffee1f8f",
+    "experiments/gpu_watch.py": "1f071b484d10cdaf563e084ddc46cacb9181fa75a476e38bff2d89bef3f2146d",
+    "experiments/http_capacity_smoke.py": "86cabefc19267b829beb757002f1a24bd301b9424e20cb6014a73e89197ae71b",
+    "experiments/mixed_logits_audit.py": "00dbbf791aabef74ee9722fc52e4212b1b6b2f996180b65fb604773a6067eb0c",
+    "experiments/mixed_study.py": "3be33672a5fc2db73cd7bc6233904e60f3f6128964c3f556422d25e05c9d3147",
+    "experiments/model_replay.py": "393e24061b5737a9aea7e0443373cf75f13934bbc9d6188cb0405a31a5f76704",
+    "experiments/mooncake_trace.py": "2daec092fe67e9ab6c06d9b3a75118d636a8407a719ff4662d8842cc9a0da331",
+    "experiments/nine_streams.py": "e45f28fed000fd3a309e570985c131f786b47ec9f3442d243262d789d03bc0ca",
+    "experiments/pd_study.py": "a583132593166461e64fcc39451e929e6aef5b24873bb5abecf40e54d4730eb6",
+    "experiments/probe_output_consistency.py": "cfcaa8ab3f3a17ed5b1fc20ab3f98d101fc297d97daeb744be9bc42aade18734",
+    "experiments/replay.py": "e2c993e7fca2d56e0a070339452f1e8c8bedee5ec1597789ad0c6ea6ec573637",
+    "experiments/replica_bench.py": "827827113f50fa5aad8b625e6c9788864cd1ef5db454b3f65b0ffe6e71c8e59f",
+    "experiments/route_examples.py": "c111198a2c459fdae113ade5080c83dedbfc178e76e1670189dd581501acdc5a",
+    "experiments/routing_study.py": "10f7d6e43f2f93fd58b0be89abbbd67c7329391fb552edf5abd0a7f522270068",
+    "experiments/selective_study.py": "58ff477d0998cff77c03f6d441b39a76f6b73b35ac8539ab99957860917cdd53",
+    "experiments/spill_trace_replay.py": "a36b13a033cca3f03851edfc10e92191b09f5705e9249569f4475564392153ae",
+    "experiments/stream_load_probe.py": "ab85b2b345d05473bba30adab4ee832ee6d3be74b0c861609c3a9e18ea1ccc19",
+    "experiments/stream_probe.py": "61ea81e3a3ceef3c0687f06c8baa86840ff76eed49749cdacbbe5577c7f13b10",
+    "experiments/tiered_study.py": "2e1b1a2b6301efe6d95b71186e56cb2167756949995083bfd9f93034eb8e2cfb",
+    "experiments/trial_study.py": "6c3bfec6f55c9a6d5f9488915879695ccb4d2b8639139f4797405739718fdc8c"
+  },
+  "dataset": "conversation",
+  "max_context": 40960,
+  "arms": [
+    "selective",
+    "trial",
+    "all",
+    "off"
+  ],
+  "round_orders": [
+    [
+      "selective",
+      "trial",
+      "off",
+      "all"
+    ],
+    [
+      "trial",
+      "all",
+      "selective",
+      "off"
+    ],
+    [
+      "all",
+      "off",
+      "trial",
+      "selective"
+    ],
+    [
+      "off",
+      "selective",
+      "all",
+      "trial"
+    ]
+  ],
+  "router": "work",
+  "scheduler": "guarded",
+  "spill_window": 32,
+  "min_observations": 2,
+  "chunk_budget": 128,
+  "trace_sha256": "7366f4ec602e7fbf30419bf2b3a7193276a4b568b0e6b7d7fd170b0b8681ba12",
+  "output_caps_preserved": true,
+  "data_file_sha256": "a703d92440dca5c47fc7010d4a7cbde4ed493b38b76301696732a9a4c612eb9c",
+  "preflight_rejections": 2,
+  "start_unix": 1796217831.4125962,
+  "page_bytes": 37748736
+}

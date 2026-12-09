@@ -1,0 +1,9 @@
+test_multi_turn_trace_repeats_the_exact_previous_reply (tests.test_tiered_study.TieredReplayTests.test_multi_turn_trace_repeats_the_exact_previous_reply) ... ok
+test_two_worker_wire_protocol_all_arms_and_first_divergence_inputs (tests.test_tiered_study.TieredReplayTests.test_two_worker_wire_protocol_all_arms_and_first_divergence_inputs) ... /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.519s
+
+OK
