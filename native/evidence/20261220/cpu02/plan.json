@@ -1,0 +1,99 @@
+{
+  "gpu": "",
+  "model": "Qwen3-4B",
+  "shape": {
+    "model_type": "qwen3",
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "head_dim": 128
+  },
+  "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+  "versions": {
+    "torch": "2.13.0",
+    "vllm": "0.32.0",
+    "transformers": "5.19.0",
+    "aiohttp": "3.14.5"
+  },
+  "cpu_overlay": [
+    "vllm-0.32.0+cpu.dist-info"
+  ],
+  "tp": 1,
+  "cpu": true,
+  "stock": null,
+  "route": "auto",
+  "group": null,
+  "smoke": true,
+  "trace": "3cb7795fc12a43092057ffef51370a205a4bfd5043718551c5c12e9b97595286",
+  "env": {
+    "VLLM_CPU_OMP_THREADS_BIND": "2-5",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "NCCL_P2P_DISABLE": null,
+    "NCCL_SHM_DISABLE": null
+  },
+  "model_config": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "start": 1797767262.8941038,
+  "arms": [
+    "native",
+    "delay"
+  ],
+  "rates": [
+    48.0
+  ],
+  "rounds": 1,
+  "offset": 0,
+  "reps": 2,
+  "command": [
+    "vllm",
+    "serve",
+    "Qwen3-4B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "59091",
+    "--served-model-name",
+    "bench",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "1024",
+    "--max-num-seqs",
+    "16",
+    "--gpu-memory-utilization",
+    "0.72",
+    "--enable-chunked-prefill",
+    "--enforce-eager",
+    "--generation-config",
+    "vllm",
+    "--enable-prefix-caching",
+    "--scheduler-cls",
+    "latency_scheduler.SyncBudgetScheduler",
+    "--tensor-parallel-size",
+    "1",
+    "--kv-cache-memory-bytes",
+    "2415919104"
+  ],
+  "runs": [
+    {
+      "case": "r1-48-native",
+      "round": 1,
+      "rate": 48.0,
+      "mode": "native"
+    },
+    {
+      "case": "r1-48-delay",
+      "round": 1,
+      "rate": 48.0,
+      "mode": "delay"
+    }
+  ],
+  "source": {
+    "budget.py": "91037eef4b81c12848fcd6e813eb5c9a05e6139ec6ad2041f3f94234266df7fe",
+    "latency_scheduler.py": "4ff2db14a7b8aab9a0b522937e1ef6556aba13af96b7f3c63ea24b9b8cfa6a5a",
+    "slo_bench.py": "505e1d5e73688277ad9dbeb4bfa09bd1eddac9e12e65ff9ec3fa4913311989e2",
+    "runtime.py": "7695da2fdd0aaf1ae13a7375d7304ecc5a3df4add0d5bc45ef53c8f53749531c",
+    "collectives.py": "e3d061cde801cc30da3551351d85c0712652a04e500a502d2e146bd9ef72310b"
+  },
+  "nccl_input": null
+}

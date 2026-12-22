@@ -1,0 +1,17 @@
+"""Run the CPU checks and all published comparisons without vLLM or CUDA."""
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+
+
+def run(*args):
+    print("Checking", *args, flush=True)
+    subprocess.run([sys.executable, "-B", "-X", "utf8", *args], cwd=ROOT, check=True)
+
+
+if __name__ == "__main__":
+    run("-m", "unittest", "discover", "-s", "native", "-v")
+    for name in ("tp2", "mixed512", "stepfit"):
+        run(f"experiments/{name}/verify.py")

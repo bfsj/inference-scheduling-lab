@@ -1,9 +1,0 @@
-[
-  {
-    "device": 0,
-    "gpu": "NVIDIA GeForce RTX 4090",
-    "torch": "2.11.0+cu128",
-    "dtype": "torch.bfloat16",
-    "kv_bytes": 150994944
-  }
-]

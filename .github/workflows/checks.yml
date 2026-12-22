@@ -1,18 +1,17 @@
-name: Replay and result checks
+name: Offline verification
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  cpu:
+  replay:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run dependency-free scheduler and archive tests
-        run: python -B -m unittest discover -s tests -v
-      - name: Check every published request against the summary
-        run: python -B -m checks.check_study results/capacity.json results/paced.json results/routing.json
-      - name: Recompute v2 studies from the recorded GPU runs
-        run: python -B verify_release.py
+      - run: python -B verify.py
+      - run: git diff --exit-code

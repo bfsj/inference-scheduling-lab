@@ -1,2 +1,0 @@
-index, uuid, pci.bus_id, name, driver_version, memory.total [MiB], power.limit [W], compute_mode
-0, GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020, 00000000:17:00.0, NVIDIA GeForce RTX 4090, 595.99.02, 24564 MiB, 450.00 W, Default

@@ -1,0 +1,245 @@
+{
+  "version": "0.32.0",
+  "mode": "mock_model_output",
+  "profile": {
+    "envelope_ms": {
+      "1": 8,
+      "16": 10,
+      "64": 15,
+      "128": 23,
+      "256": 32,
+      "512": 50,
+      "960": 80
+    },
+    "ar_tail_ms": {
+      "1": 1,
+      "16": 2,
+      "128": 4,
+      "960": 6
+    }
+  },
+  "sync": {
+    "native": {
+      "stream": 1,
+      "incoming": 355
+    },
+    "fixed128": {
+      "stream": 1,
+      "incoming": 127
+    },
+    "fixed1024": {
+      "stream": 1,
+      "incoming": 355
+    },
+    "adaptive": {
+      "stream": 1,
+      "incoming": 355
+    },
+    "delay": {
+      "stream": 1,
+      "incoming": 127
+    },
+    "comm": {
+      "stream": 1,
+      "incoming": 95
+    },
+    "balanced": {
+      "stream": 1,
+      "incoming": 127
+    },
+    "balanced_comm": {
+      "stream": 1,
+      "incoming": 95
+    },
+    "adaptive16": {
+      "n0": 128,
+      "n1": 128,
+      "n2": 128,
+      "n3": 128,
+      "n4": 128,
+      "n5": 128,
+      "n6": 128,
+      "n7": 128,
+      "n8": 128,
+      "n9": 128,
+      "n10": 128,
+      "n11": 128,
+      "n12": 128,
+      "n13": 128,
+      "n14": 128,
+      "n15": 128
+    },
+    "protected": {
+      "live": 1
+    },
+    "aged": {
+      "live": 1,
+      "late": 64
+    },
+    "cached": 352,
+    "trace-native": {
+      "steps": 208,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-fixed128": {
+      "steps": 225,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-fixed1024": {
+      "steps": 208,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-adaptive": {
+      "steps": 212,
+      "scheduled": 8160,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-delay": {
+      "steps": 220,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-comm": {
+      "steps": 228,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-balanced": {
+      "steps": 220,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-balanced_comm": {
+      "steps": 228,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    }
+  },
+  "async": {
+    "native": {
+      "stream": 1,
+      "incoming": 355
+    },
+    "fixed128": {
+      "stream": 1,
+      "incoming": 127
+    },
+    "fixed1024": {
+      "stream": 1,
+      "incoming": 355
+    },
+    "adaptive": {
+      "stream": 1,
+      "incoming": 355
+    },
+    "delay": {
+      "stream": 1,
+      "incoming": 127
+    },
+    "comm": {
+      "stream": 1,
+      "incoming": 95
+    },
+    "balanced": {
+      "stream": 1,
+      "incoming": 127
+    },
+    "balanced_comm": {
+      "stream": 1,
+      "incoming": 95
+    },
+    "adaptive16": {
+      "n0": 128,
+      "n1": 128,
+      "n2": 128,
+      "n3": 128,
+      "n4": 128,
+      "n5": 128,
+      "n6": 128,
+      "n7": 128,
+      "n8": 128,
+      "n9": 128,
+      "n10": 128,
+      "n11": 128,
+      "n12": 128,
+      "n13": 128,
+      "n14": 128,
+      "n15": 128
+    },
+    "protected": {
+      "live": 1
+    },
+    "aged": {
+      "live": 1,
+      "late": 64
+    },
+    "cached": 352,
+    "pipeline": {
+      "live": 1,
+      "long": 127
+    },
+    "covered": {
+      "busy": 1,
+      "next": 127
+    },
+    "trace-native": {
+      "steps": 208,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-fixed128": {
+      "steps": 225,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-fixed1024": {
+      "steps": 208,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-adaptive": {
+      "steps": 212,
+      "scheduled": 8160,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-delay": {
+      "steps": 220,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-comm": {
+      "steps": 228,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-balanced": {
+      "steps": 220,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    },
+    "trace-balanced_comm": {
+      "steps": 228,
+      "scheduled": 8000,
+      "requests": 64,
+      "mock_outputs": 2432
+    }
+  }
+}

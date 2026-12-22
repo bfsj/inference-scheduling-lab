@@ -1,102 +1,43 @@
 # Inference Scheduling Lab
 
-Inference Scheduling Lab 用固定的请求轨迹和 KV 页预算，对比 LLM 推理服务的接纳、路由和批调度策略。GPU 后端使用固定版本的 nano-vLLM。每个副本独立管理 KV 页，请求分配到副本后在同一张卡上完成生成。[服务结构与默认配置](docs/OVERVIEW.md) · [实验结果](docs/V2.md)
+长输入进入正在生成的批次时，一步应该处理多少个输入 token？算得太多，已经开始输出的请求要等。切得太细，又可能为了最后几十个 token 多跑一步。
 
-## HTTP 延迟目标与长输出
+这个仓库在 **vLLM V1** 上实现了可切换的调度策略，用同一批请求比较流式输出、首 token 延迟和达标吞吐。模型为 Qwen3-4B BF16。双卡实验用两张 RTX 4090 做张量并行（TP=2），单卡实验单列。
 
-单张 RTX 4090、Qwen3-4B BF16，64 条请求各生成 8 个 token。以首 token ≤250 ms、流内最大输出间隔 ≤100 ms 为准，每轮至少 61 条达标且连续三轮通过。关闭事件日志时，原调度和 decode 优先调度的最高连续通过输入档分别为 **4 和 48 请求/秒**。相同调度逐 token 同步写入 SQLite 的代价也在同一组回放中测量。[各档结果与逐轮记录](results/http-slo-capacity/README.md)
+[调度器](native/latency_scheduler.py) · [预算计算](native/budget.py) · [启动和复测](native/README.md) · [离线核验](verify.py)
 
-固定 16 条长流和 48 条短请求后，每秒 8 条时，原调度下三轮长流出现过超过 100 ms 停顿的条数中位数为 15/16，decode 优先为 0/16。对应的固定后继短请求首 token P95 同轮差中位数仅缩短 1.75 ms。不同速率、等待群体和输出长度分别报告。[长输出结果与客户端时间戳](results/http-long-output/README.md)
+## 先看一条请求
 
-## 哪些 KV 页值得写到主机内存
+在一组双卡回放中，第 20 条工单有 887 个输入 token。固定预算先算 501 个，再算 386 个。动态策略先算 756 个，再算 131 个。两种方式都要执行两步，首 token 只相差 0.34 ms。
 
-同样把完整前缀页换到主机内存，比较全换出、按近期复用选择性换出和关闭主机缓存。两张 RTX 4090 上回放 Mooncake conversation 的固定首窗，相对全换出，选择性策略每轮少写 38.32 GiB，回访首 token P95 的四轮配对差中位数为 −1.593 秒。该窗两种策略均未从主机读回页，38 个到达均未达标。toolagent 首窗的延迟差有正有负，自建工单的两档页预算下则均变慢。[三种负载逐轮结果](results/selective-spill/README.md) · [四槽试留复测](results/trial-spill/README.md)
+这条工单随后生成了 128 个 token。它自己在输出期间遇到的最长停顿却从 33.37 ms 增至 46.73 ms。两段时间都能在[逐请求记录](experiments/mixed512/requests.csv)中查到。筛选第 1 轮、48 请求/秒、ID 20，比较 `mixed512` 和 `balanced` 即可。
 
-单卡恢复实验按页核对 K/V 字节与模型选词；双卡附录同时改变路由与缓存容量。公开仓库保留冻结窗口、输入指纹和派生账本。运行 `python -B -m checks.replay_mooncake_sources` 可从固定上游版本重建两份完整账本，已有 JSONL 原件可通过 `--cache DIR` 离线核对。[单卡页恢复](results/cpu-prefix-tier/README.md) · [双卡容量附录](results/capacity-tiered/README.md) · [源数据与选窗](results/selective-spill/trace/README.md)
+为比较所有长回答，先对每条流取最长的相邻非空 SSE 事件间隔，再在 16 条长回答中取最近秩 P95。本例样本数下恰好是最大值。它反映一次长停顿，不能直接换算成逐 token 的平均加速。
 
-## 快速开始
+## 三组对照
 
-在仓库根目录运行，只需 Python 3.10+ 和标准库。
+| 负载与基线 | 观察 | 证据 |
+| --- | --- | --- |
+| 双卡，48 请求/秒，8 条输入加长至 887 token | 在同一服务内比较原生调度与按耗时选档，长回答最大输出间隔 P95 的四轮中位数从 **84.12 降至 49.49 ms**。原长度下为 40.52 与 42.42 ms。 | [逐请求事件与 NCCL 时间线](experiments/tp2/README.md) |
+| 另一组双卡，固定 512 与动态选档，48 和 8 请求/秒 | 这次校准中动态策略选到 768。固定 512 在 **12/12** 对回放中停顿更短。48 请求/秒时，达标吞吐最高的仍是原生调度。 | [请求、决策与六轮结果](experiments/mixed512/README.md) |
+| 单卡，按队首剩余量决定是否扩容 | 551 token 输入相对固定 512 有 **28/32** 次从两步减至一步。原生在这 32 次中本来就只需一步。635 和 887 token 输入没有这项收益。 | [相同 ID 四策略对照](experiments/stepfit/README.md) |
 
-```sh
-# 用同一批合成请求比较 FCFS、缓存优先和带预留页的接纳策略
-python -m experiments.replay --seed 17 --count 300 --pages 12
+这些结果来自不同的独立实验，校准和运行环境各自记录。每轮均为固定 64 条工单，其中 16 条输出 128 token，48 条输出 8 token。请求率描述短时回放的到达速度。达标要求首个输出在 250 ms 内，后续每个可见间隔不超过 100 ms。更短的流内停顿并不保证更高的达标吞吐。
 
-# 从已发布的 GPU 记录重算指标，核对缓存页和输出 token
-python -B verify_release.py
+各实验还核对输出序列。例如第一组加长输入的 48 请求/秒对照中，首 token 相同 256/256，全部 token 相同 165/256。**严格输出等价未通过**。现有配对数据不能单独判定分叉原因。
+
+## 改了什么
+
+- **调度入口**。继承 vLLM 的调度器，在混合步骤优先安排已进入解码的请求，按当前时间预算暂时限制总 token 数，调用上游调度后恢复设置。KV 分配、前缀查询、抢占和生成均沿用 vLLM。原生对照保留相同的计时记录，另设不加载插件的 `--stock native`。
+- **预算选择**。`mixed512` 只限制同时有解码和待处理输入的步骤。`balanced` 用校准耗时、已等待时间与在途工作选档。`stepfit` 再估算算完队首输入所需的精确总量，仅在剩余时限内可以收尾时尝试放宽预算。
+- **通信诊断**。在独立探针中对齐两卡 [NCCL 集合通信](native/collectives.py) 和 [逐次内核时间线](native/route_probe.py)。292 对 AllReduce 的启动时差中位数约 217 µs，结束时差中位数不足 1 µs。单侧内核时长可能包含等待。在 9,077 个已记录状态上重新计算，额外预留通信时间没有改变选档。
+
+## 从干净检出复算
+
+Python 3.11 及以上，使用标准库。无需 GPU、模型或网络。
+
+```bash
+python -B verify.py
 ```
 
-启动实际推理服务需要 Linux、CUDA、兼容的 FlashAttention 和本地模型权重。服务通过 `POST /generate` 返回流式 token，通过 `GET /metrics` 暴露各副本的队列和页占用。[服务启动与请求示例](docs/serving.md)
-
-## 仓库结构
-
-| 目录 | 可以找到什么 |
-| --- | --- |
-| [engine/](engine/) | 调度、KV 页复用、模型 worker 和流式服务。[分块调度](engine/chunked_prefill.py) |
-| [experiments/](experiments/) | 用固定工作负载运行实验的入口。[合成回放](experiments/replay.py) · [前缀缓存与调度预算对照](experiments/cache_factorial.py) |
-| [results/](results/) | 实测报告、逐请求数据、环境记录和校验和。[八轮对照](results/cache-v2-repeat/README.md) · [101/128 条输出一致的诊断](results/output-consistency/README.md) |
-| [checks/](checks/) | 从归档重新计算指标、检查页号和输出 token 的程序。[八轮配对复核](checks/check_cache_repeat.py) |
-| [tests/](tests/) | 调度行为、服务和核验程序的回归测试 |
-| [docs/](docs/) | 设计与运行说明。[混合调度的执行过程](docs/mixed-prefill.md) · [启动流式 API](docs/serving.md) |
-
-## 单 worker 的三种接纳策略
-
-多条请求可以复用同一段提示词的 KV，但命中缓存的请求插队也会增加冷请求的等待时间。这个实验固定到达流量、生成长度和 KV 页数，比较三种排队规则。
-
-| 策略 | 何时接纳下一条请求 |
-| --- | --- |
-| FCFS | 只考察队首，页数足够就接纳 |
-| cache | 看队首起的有限窗口，优先接纳已有首个前缀页的请求，同分按到达顺序 |
-| guarded | 在 cache 基础上，给即将跨页的 decode 预留空间。队首等待超过阈值后优先处理队首 |
-
-每轮最多接纳一个请求，再推进上一轮仍活跃的请求。页池按引用计数共享首个完整前缀页，私有尾部按需增长。空间不足时先回收闲置前缀，再抢占活跃请求。恢复时使用已有首个前缀页，重算丢失的上下文。每个请求都带有已知的输出长度上限。
-
-## 复现调度实验
-
-默认流量每 55 ms 同时到达 8 条请求。热组从三个固定首段中抽样，冷组各有独立首段。组别由流量生成器定义，实际命中取决于当时的页池。输出包含输入轨迹的 SHA-256、三种策略的配置和结果。
-
-合成后端按每次调用 0.35 ms 加每个输入 token 0.16 ms 推进时钟。goodput 是同时满足首 token 延迟和每一次后续 token 间隔上限的请求数，除以从首次到达到最后一次完成的秒数。等待时间统计首次成功接纳的请求，超时和拒绝单列。重算量只包含重复执行过的上下文 token。默认输出的时间指标来自该成本模型。
-
-## 实验结果
-
-固定默认配置，种子 17–21，每个种子 300 条请求。每种策略处理相同的 1,500 条请求。首 token 目标 160 ms，每一次后续 token 间隔目标 20 ms，首次接纳超时 800 ms。表中 goodput 用五次运行的达标总数除以总回放秒数。[逐次结果和轨迹摘要](results/synthetic.json)
-
-| 策略 | 同时满足两项延迟目标 | 合成 goodput（请求/秒） | 抢占次数 | 重算 token | 接纳超时 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| FCFS | 314 | 22.21 | 174 | 2,743 | 7 |
-| cache | 335 | 24.08 | 145 | 2,531 | 0 |
-| guarded | 318 | 22.63 | 130 | 2,133 | 3 |
-
-五组汇总中，cache 的达标吞吐最高。guarded 把重算量降得更多，但为后续 decode 预留页也限制了接纳新请求的机会。保护规则对冷请求的收益取决于流量：种子 18 的冷组等待 P95 从 FCFS 的 709.0 ms 降到 682.6 ms，种子 17 则从 729.1 ms 升到 730.6 ms。
-
-## 真实模型校验
-
-准备本地 Qwen/Qwen3-0.6B 模型目录，安装下列依赖后运行。默认使用 CPU、FP32、4 线程和 greedy 解码。模型权重文件的 SHA-256 为 `f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b`。
-
-```sh
-python -m pip install -r requirements-model.txt
-python -m experiments.model_replay --model /path/to/Qwen3-0.6B
-```
-
-这条命令先用完整上下文逐步前向，生成参考 token，然后对三种策略逐请求核对整个输出。模型后端将各层真实 K/V 写入固定的页池，复用命中的前缀页，抢占后用已生成的 token 恢复上下文。HF attention 所需的连续历史由页池临时拼装，页池大小只统计持久 K/V，共享首段限一页。
-
-本次 CPU 校验使用 16 个请求、共 101 个输出 token，页池 12 页，每页 8 个 token，持久 K/V 共 21 MiB。模型调用串行执行，回放时钟累计真实前向和 KV 搬运耗时，并按指定到达时间插入空闲期。该实验校验输出正确性；GPU continuous batching 和 HTTP 端到端性能需要单独测量。模型入口也接受 `--device cuda`。[CPU 实测记录](results/qwen3-cpu.json)
-
-## 单卡与多副本 GPU 推理
-
-同一个调度进程接收预分词请求，每张 GPU 上有一个独立的 Qwen3 模型和固定大小的 KV 页池。请求从接纳到完成一直留在初次分配的卡上。各卡独立做 continuous batching，经进程间管道异步返回生成结果。单卡和多卡复用同一套 nano-vLLM 模型、FlashAttention 和分页 KV 执行路径。
-
-单卡比较上游调度器（stock）和带保护的接纳策略（guarded）。guarded 在长等待队首出现前，从前八个候选中优先选可接纳且命中块最多的请求，并在分配时给将要跨页的运行中序列留出 KV 块。双卡增加三种路由：轮询、最少未完成请求、缓存亲和。亲和路由只考虑已有首个完整前缀页、且未完成请求数至多比最空闲卡多一条的副本。所有策略共用相同的自然淘汰和抢占机制。
-
-在双 RTX 4090 上，将同一份 Qwen3-4B 热工单分别发往能复用 256 个 token 的副本和需要重算的空卡。两卡都空闲时，缓存卡的首 token 早 9.9 ms；缓存卡已有 8 条未完成请求时，首 token 晚 62.9 ms。两档各含 16 对独立回放。[逐对时延、排队分解与离线复算](results/routing-probe-4b/README.md)
-
-Linux CUDA 环境需安装与 PyTorch 匹配的 FlashAttention 2，并使用固定的 nano-vLLM 版本。在已有模型和所需依赖的环境中运行：
-
-```sh
-git clone https://github.com/GeeeekExplorer/nano-vllm.git ../nano-vllm-pinned
-git -C ../nano-vllm-pinned checkout bb823b3e06983d71485a8e1f23715ebd87d98ef8
-export PYTHONPATH="$PWD/../nano-vllm-pinned"
-python -m experiments.replica_bench --model /path/to/Qwen3-0.6B --devices 0 1 --count 300 --repeats 3 --interval-ms 220 --output replicas.json
-```
-
-`--devices 0` 只运行单卡对照。每卡各有 16 个 256-token 的物理 KV 块，双卡总缓存随副本数翻倍。每个场景启动前清空调度和缓存元数据，保留已预热的模型。硬件时钟从计划到达计到控制进程收到 token，包括排队、调度、管道传输和模型执行。流量采用成批到达的合成 token，生成固定长度并忽略 EOS。两类流量共用长度和到达时间；mixed 中约 70% 的请求从三个热前缀中选择，unique 中每个请求的首块均不同。正式对比统计 250 ms 首 token 和每个后续间隔 100 ms 双重上限下的达标吞吐。
+入口依次检查调度单测、双卡事件、固定预算对照和单卡收尾策略。公开数据只保留复算所需的字段，具体范围见各实验说明。需要运行新服务时，先看 [环境与 GPU 命令](native/README.md)。

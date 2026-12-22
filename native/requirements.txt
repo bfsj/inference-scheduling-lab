@@ -1,0 +1,4 @@
+vllm==0.32.0
+nvidia-ml-py
+psutil
+aiohttp

@@ -1,3 +1,0 @@
-hand {"all": {"d2h": 4, "h2d": 2, "requests": 5}, "off": {"d2h": 0, "h2d": 0, "requests": 5}, "selective": {"d2h": 2, "h2d": 2, "requests": 5}}
-conversation {"all": {"d2h": 1244, "h2d": 0, "requests": 36}, "off": {"d2h": 0, "h2d": 0, "requests": 36}, "selective": {"d2h": 0, "h2d": 0, "requests": 36}}
-toolagent {"all": {"d2h": 854, "h2d": 0, "requests": 35}, "off": {"d2h": 0, "h2d": 0, "requests": 35}, "selective": {"d2h": 24, "h2d": 0, "requests": 35}}
