@@ -1,0 +1,751 @@
+{
+  "arms": {
+    "adaptive": {
+      "capacity": {
+        "highest": 8,
+        "next": 10,
+        "status": "fail"
+      },
+      "levels": {
+        "8": {
+          "counts": [
+            61,
+            62,
+            63,
+            62
+          ],
+          "planned_counts": [
+            61,
+            62,
+            63,
+            62
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "10": {
+          "counts": [
+            60,
+            61,
+            61,
+            60
+          ],
+          "planned_counts": [
+            60,
+            61,
+            61,
+            60
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "12": {
+          "counts": [
+            43,
+            45,
+            44,
+            43
+          ],
+          "planned_counts": [
+            43,
+            45,
+            44,
+            43
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "16": {
+          "counts": [
+            42,
+            42,
+            41,
+            42
+          ],
+          "planned_counts": [
+            42,
+            42,
+            41,
+            42
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "20": {
+          "counts": [
+            41,
+            41,
+            41,
+            41
+          ],
+          "planned_counts": [
+            41,
+            41,
+            41,
+            41
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "24": {
+          "counts": [
+            40,
+            38,
+            38,
+            40
+          ],
+          "planned_counts": [
+            40,
+            38,
+            38,
+            39
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "32": {
+          "counts": [
+            20,
+            19,
+            18,
+            19
+          ],
+          "planned_counts": [
+            20,
+            19,
+            18,
+            19
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "48": {
+          "counts": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "planned_counts": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        }
+      },
+      "planned_capacity": {
+        "highest": 8,
+        "next": 10,
+        "status": "fail"
+      }
+    },
+    "mixed512": {
+      "capacity": {
+        "highest": 10,
+        "next": 12,
+        "status": "fail"
+      },
+      "levels": {
+        "8": {
+          "counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "10": {
+          "counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "12": {
+          "counts": [
+            53,
+            55,
+            54,
+            56
+          ],
+          "planned_counts": [
+            53,
+            55,
+            54,
+            56
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "16": {
+          "counts": [
+            47,
+            47,
+            47,
+            47
+          ],
+          "planned_counts": [
+            47,
+            47,
+            47,
+            47
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "20": {
+          "counts": [
+            47,
+            44,
+            45,
+            45
+          ],
+          "planned_counts": [
+            47,
+            44,
+            45,
+            45
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "24": {
+          "counts": [
+            44,
+            44,
+            44,
+            45
+          ],
+          "planned_counts": [
+            44,
+            44,
+            44,
+            45
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "32": {
+          "counts": [
+            24,
+            24,
+            23,
+            24
+          ],
+          "planned_counts": [
+            24,
+            24,
+            23,
+            24
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "48": {
+          "counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "planned_counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        }
+      },
+      "planned_capacity": {
+        "highest": 10,
+        "next": 12,
+        "status": "fail"
+      }
+    },
+    "native": {
+      "capacity": {
+        "highest": 10,
+        "next": 12,
+        "status": "fail"
+      },
+      "levels": {
+        "8": {
+          "counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "10": {
+          "counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "12": {
+          "counts": [
+            54,
+            54,
+            53,
+            52
+          ],
+          "planned_counts": [
+            54,
+            54,
+            53,
+            52
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "16": {
+          "counts": [
+            47,
+            47,
+            48,
+            48
+          ],
+          "planned_counts": [
+            47,
+            47,
+            48,
+            48
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "20": {
+          "counts": [
+            46,
+            45,
+            38,
+            46
+          ],
+          "planned_counts": [
+            46,
+            45,
+            38,
+            46
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "24": {
+          "counts": [
+            45,
+            44,
+            44,
+            44
+          ],
+          "planned_counts": [
+            45,
+            44,
+            44,
+            44
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "32": {
+          "counts": [
+            8,
+            10,
+            10,
+            10
+          ],
+          "planned_counts": [
+            8,
+            10,
+            10,
+            10
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "48": {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planned_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        }
+      },
+      "planned_capacity": {
+        "highest": 10,
+        "next": 12,
+        "status": "fail"
+      }
+    },
+    "stepfit": {
+      "capacity": {
+        "highest": 10,
+        "next": 12,
+        "status": "fail"
+      },
+      "levels": {
+        "8": {
+          "counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "10": {
+          "counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "planned_status": "pass",
+          "status": "pass"
+        },
+        "12": {
+          "counts": [
+            56,
+            55,
+            61,
+            59
+          ],
+          "planned_counts": [
+            56,
+            55,
+            61,
+            59
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "16": {
+          "counts": [
+            47,
+            47,
+            48,
+            47
+          ],
+          "planned_counts": [
+            47,
+            47,
+            48,
+            47
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "20": {
+          "counts": [
+            46,
+            45,
+            45,
+            45
+          ],
+          "planned_counts": [
+            46,
+            45,
+            45,
+            45
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "24": {
+          "counts": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "planned_counts": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "32": {
+          "counts": [
+            24,
+            23,
+            24,
+            24
+          ],
+          "planned_counts": [
+            24,
+            23,
+            24,
+            24
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        },
+        "48": {
+          "counts": [
+            8,
+            9,
+            8,
+            8
+          ],
+          "planned_counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "planned_status": "fail",
+          "status": "fail"
+        }
+      },
+      "planned_capacity": {
+        "highest": 10,
+        "next": 12,
+        "status": "fail"
+      }
+    }
+  },
+  "base_rates": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    48
+  ],
+  "extra": {
+    "control": {
+      "adaptive": {
+        "12": [
+          43,
+          45,
+          44,
+          43
+        ],
+        "8": [
+          61,
+          62,
+          63,
+          62
+        ]
+      },
+      "mixed512": {
+        "12": [
+          53,
+          55,
+          54,
+          56
+        ],
+        "8": [
+          64,
+          64,
+          64,
+          64
+        ]
+      },
+      "native": {
+        "12": [
+          54,
+          54,
+          53,
+          52
+        ],
+        "8": [
+          64,
+          64,
+          64,
+          64
+        ]
+      },
+      "stepfit": {
+        "12": [
+          56,
+          55,
+          61,
+          59
+        ],
+        "8": [
+          64,
+          64,
+          64,
+          64
+        ]
+      }
+    },
+    "extend": true
+  },
+  "late": [],
+  "meta": {
+    "affinity": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "devices": {
+      "0": "NVIDIA GeForce RTX 4090",
+      "1": "NVIDIA GeForce RTX 4090"
+    },
+    "driver": "580.105.08",
+    "env": {
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "MKL_NUM_THREADS": "1",
+      "NCCL_P2P_DISABLE": null,
+      "NCCL_SHM_DISABLE": null,
+      "OMP_NUM_THREADS": "1",
+      "PYTORCH_NVML_BASED_CUDA_CHECK": "1",
+      "VLLM_CPU_OMP_THREADS_BIND": null,
+      "VLLM_WORKER_MULTIPROC_METHOD": "fork"
+    },
+    "gpu": "GPU-ALIAS-0,GPU-ALIAS-1",
+    "upstream": {
+      "async_scheduler.py": "38d296e77e4d612e696241c67298eb1ca9b6a48b483cd33d35495bf31691032e",
+      "scheduler.py": "d9a39870286c424cef2fc0730e24092ee3df67e848608e2278944846bab804ae"
+    },
+    "versions": {
+      "aiohttp": "3.14.5",
+      "nvidia-ml-py": "13.620.70",
+      "psutil": "7.2.2",
+      "tokenizers": "0.23.3",
+      "torch": "2.13.0",
+      "transformers": "5.19.0",
+      "vllm": "0.32.0"
+    }
+  },
+  "ownership": {
+    "baseline_s": 0,
+    "bracket_only_s": null,
+    "cells": 128,
+    "draining_polls": 1,
+    "group_only_gpu_samples": 0,
+    "max_draining_s": 0.26309450808912516,
+    "max_spacing_s": 0.28775295009836555,
+    "median_sm_mhz": "2715/2730",
+    "min_per_cell": 28,
+    "peak_temp_C": "50/57",
+    "run": "capacity",
+    "run_samples": 5268,
+    "scored_samples": 4243,
+    "scored_worker_pids": "6/7"
+  },
+  "rates": [
+    8,
+    10,
+    12,
+    16,
+    20,
+    24,
+    32,
+    48
+  ],
+  "window": {
+    "baseline_s": 0,
+    "baseline_samples": 0,
+    "exit_reason": "",
+    "group": [
+      0,
+      1
+    ],
+    "max_bytes": [
+      19438698496,
+      19438698496
+    ],
+    "max_sample_period_s": 0.28775295009836555,
+    "prefix_only": false,
+    "run_samples": 5268,
+    "visible": "GPU-ALIAS-0,GPU-ALIAS-1"
+  }
+}

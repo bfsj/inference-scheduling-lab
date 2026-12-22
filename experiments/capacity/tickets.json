@@ -1,0 +1,482 @@
+{
+ "requests": [
+  {
+   "id": 0,
+   "n": 339,
+   "length": 323,
+   "output": 8,
+   "raw": "案例 7756-0，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n5192s hz8 GET 304 2071ms 4044B r8\n5219s hz1 HEAD 504 1358ms 4831B r7\n5241s bj8 HEAD 504 955ms 3528B r3\n5278s gz6 GET 204 921ms 6611B r5\n5300s sh3 HEAD 504 123ms 3605B r3\n5339s hz7 POST 503 2768ms 1275B r2\n5351s gz7 POST 200 2764ms 6840B r2\n5377s bj3 POST 204 1692ms 2468B r8\n5390s gz4 POST 504 737ms 5777B r8\n5418s bj3 POST 200 934ms 8619B r6\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 1,
+   "n": 620,
+   "length": 613,
+   "output": 8,
+   "raw": "案例 9932-1，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n2221s sh5 POST 200 2204ms 8099B r6\n2237s sh3 GET 204 1648ms 3639B r8\n2242s gz5 GET 409 1659ms 4611B r1\n2265s sh2 POST 200 1466ms 4441B r8\n2301s hz1 HEAD 200 2082ms 4315B r7\n2311s hz7 HEAD 204 2383ms 9088B r1\n2313s sh7 GET 204 2213ms 6882B r5\n2353s sh7 GET 503 1662ms 7299B r3\n2363s sh2 HEAD 409 40ms 2940B r4\n2388s hz1 HEAD 200 523ms 565B r9\n2430s gz7 GET 504 1354ms 3687B r9\n2444s bj4 HEAD 200 1271ms 2363B r7\n2484s sh5 POST 200 1266ms 6291B r4\n2519s bj1 HEAD 200 652ms 6706B r6\n2546s bj5 GET 200 573ms 9581B r3\n2584s hz4 HEAD 503 200ms 76B r3\n2605s bj3 POST 504 603ms 5571B r5\n2608s sh5 GET 304 2439ms 427B r8\n2623s gz1 POST 200 1831ms 7622B r4\n2649s sh5 POST 204 1243ms 7380B r2\n2692s sh4 POST 503 2331ms 6609B r7\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 2,
+   "n": 543,
+   "length": 524,
+   "output": 128,
+   "raw": "案例 3815-2，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n3346s sh5 GET 504 616ms 5161B r5\n3367s sh6 POST 200 760ms 3806B r5\n3382s sh2 POST 200 2074ms 5876B r7\n3391s hz3 GET 409 540ms 4409B r7\n3400s hz3 HEAD 504 2026ms 4141B r8\n3421s hz8 GET 304 815ms 5484B r5\n3455s gz4 HEAD 200 39ms 8254B r2\n3486s gz7 GET 204 2212ms 937B r1\n3487s sh3 GET 200 316ms 96B r7\n3530s gz7 GET 200 866ms 6128B r1\n3531s sh6 POST 200 207ms 3361B r6\n3559s bj6 POST 504 929ms 69B r9\n3576s bj6 HEAD 304 581ms 4395B r3\n3608s hz4 POST 409 1497ms 7177B r8\n3619s gz5 HEAD 200 728ms 4262B r7\n3653s gz2 POST 409 2556ms 3570B r6\n3661s gz4 POST 204 2164ms 971B r8\n3681s sh4 POST 503 58ms 656B r5\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 3,
+   "n": 388,
+   "length": 370,
+   "output": 128,
+   "raw": "案例 4852-3，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n5340s hz6 HEAD 200 1158ms 1399B r2\n5347s sh4 POST 504 2747ms 4908B r5\n5382s gz2 HEAD 503 1538ms 1056B r8\n5406s sh3 HEAD 409 629ms 2499B r7\n5438s sh1 HEAD 204 717ms 6716B r2\n5481s gz7 HEAD 504 2631ms 8949B r9\n5518s hz3 POST 200 515ms 98B r6\n5549s sh3 HEAD 200 1211ms 941B r4\n5575s gz1 HEAD 200 132ms 1092B r7\n5593s bj5 HEAD 304 621ms 9606B r3\n5628s gz6 HEAD 204 1931ms 299B r6\n5661s hz3 GET 304 389ms 7412B r1\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 4,
+   "n": 626,
+   "length": 613,
+   "output": 8,
+   "raw": "案例 2019-4，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n4913s sh1 GET 200 1716ms 1031B r9\n4925s sh2 POST 304 2709ms 2459B r8\n4934s sh2 POST 504 579ms 8308B r8\n4936s sh8 GET 409 2093ms 6518B r7\n4946s bj7 GET 503 156ms 8579B r6\n4979s bj2 GET 200 1400ms 3925B r8\n5015s sh4 POST 503 554ms 7042B r2\n5023s hz6 HEAD 200 1263ms 3982B r7\n5044s gz3 HEAD 200 139ms 1577B r9\n5071s hz2 GET 503 476ms 4155B r5\n5105s gz6 GET 204 124ms 510B r5\n5122s gz5 HEAD 200 608ms 9889B r3\n5165s hz7 POST 200 198ms 156B r8\n5196s bj8 GET 503 2065ms 3451B r7\n5204s bj5 HEAD 200 539ms 3156B r7\n5222s sh2 POST 304 2006ms 5638B r7\n5230s gz6 HEAD 504 1579ms 2607B r8\n5263s gz1 HEAD 504 2302ms 1031B r4\n5286s sh2 HEAD 200 1765ms 3013B r8\n5299s bj7 HEAD 204 2013ms 206B r1\n5319s hz5 HEAD 200 1076ms 7029B r2\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 5,
+   "n": 231,
+   "length": 224,
+   "output": 8,
+   "raw": "案例 5742-5，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n2401s sh4 HEAD 200 1919ms 5926B r4\n2421s hz7 HEAD 204 1222ms 6137B r1\n2424s gz5 GET 204 2633ms 6952B r6\n2462s hz8 POST 409 1922ms 4420B r7\n2466s sh3 GET 200 1884ms 7714B r2\n2475s bj3 GET 409 2726ms 285B r8\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 6,
+   "n": 462,
+   "length": 459,
+   "output": 128,
+   "raw": "案例 5132-6，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n2494s sh1 POST 200 249ms 2940B r7\n2534s bj6 HEAD 200 1192ms 9460B r7\n2558s bj2 POST 504 1555ms 119B r4\n2580s gz3 POST 200 2010ms 6463B r9\n2602s bj8 HEAD 409 200ms 579B r2\n2644s bj6 HEAD 409 2546ms 6921B r7\n2681s sh6 POST 504 2212ms 4332B r5\n2723s gz3 POST 204 2234ms 3262B r2\n2739s sh2 GET 200 1357ms 3981B r6\n2762s sh4 HEAD 503 1160ms 3507B r1\n2764s sh2 GET 409 1381ms 9883B r6\n2774s hz5 HEAD 200 1739ms 5628B r2\n2791s sh6 GET 409 829ms 3630B r3\n2795s hz4 HEAD 200 1338ms 4339B r2\n2799s sh1 HEAD 504 125ms 5185B r9\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 7,
+   "n": 233,
+   "length": 215,
+   "output": 8,
+   "raw": "案例 8688-7，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n4328s bj3 POST 204 2557ms 544B r3\n4331s sh3 HEAD 200 2355ms 1163B r1\n4372s sh2 GET 304 564ms 3579B r7\n4396s sh3 HEAD 200 238ms 6218B r4\n4409s sh6 HEAD 200 354ms 1128B r4\n4429s sh7 POST 200 2681ms 6344B r8\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 8,
+   "n": 586,
+   "length": 564,
+   "output": 128,
+   "raw": "案例 3396-8，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n1868s sh5 HEAD 200 818ms 949B r6\n1892s gz1 GET 409 580ms 2727B r6\n1916s sh6 POST 409 2513ms 2854B r9\n1923s sh7 POST 204 1077ms 6291B r5\n1943s hz6 HEAD 200 2015ms 3143B r6\n1945s bj3 GET 503 2201ms 9044B r2\n1964s sh6 GET 200 2154ms 6448B r4\n1999s bj6 POST 503 1045ms 4052B r3\n2035s sh1 GET 200 2413ms 7849B r9\n2068s hz2 GET 504 1155ms 1261B r7\n2071s gz2 POST 200 2502ms 4120B r8\n2096s bj8 POST 200 927ms 9698B r7\n2105s sh8 POST 503 1956ms 8521B r5\n2139s gz7 POST 503 1425ms 1050B r1\n2173s bj6 HEAD 200 2305ms 9139B r5\n2176s sh4 HEAD 304 491ms 5599B r2\n2193s gz3 HEAD 409 1214ms 504B r4\n2212s gz2 GET 200 1273ms 6509B r8\n2246s hz8 GET 200 639ms 5195B r7\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 9,
+   "n": 289,
+   "length": 266,
+   "output": 128,
+   "raw": "案例 8355-9，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n3848s sh2 HEAD 200 918ms 8853B r8\n3887s gz1 POST 200 24ms 3118B r3\n3889s hz2 HEAD 200 1555ms 3371B r3\n3932s gz6 HEAD 200 487ms 8635B r5\n3966s bj6 HEAD 504 981ms 7309B r7\n3993s hz6 HEAD 304 1500ms 9944B r7\n4013s gz3 HEAD 200 2444ms 1126B r2\n4051s bj5 HEAD 504 1410ms 1158B r9\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 10,
+   "n": 395,
+   "length": 380,
+   "output": 8,
+   "raw": "案例 4545-10，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n4232s sh3 POST 503 1335ms 7930B r2\n4251s bj1 POST 504 1147ms 829B r3\n4270s sh6 GET 503 1868ms 7695B r5\n4308s sh1 GET 200 2355ms 9197B r8\n4347s sh7 GET 503 2556ms 3104B r7\n4361s sh1 GET 200 1248ms 6655B r4\n4380s sh5 HEAD 200 1523ms 4581B r1\n4414s hz7 GET 504 2319ms 8156B r4\n4432s hz2 HEAD 200 2009ms 428B r6\n4437s bj3 POST 200 1969ms 4287B r1\n4466s hz3 POST 200 2695ms 7790B r6\n4487s bj8 HEAD 200 533ms 5352B r5\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 11,
+   "n": 410,
+   "length": 404,
+   "output": 8,
+   "raw": "案例 3029-11，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n5585s sh3 HEAD 304 439ms 9287B r4\n5588s sh4 POST 503 994ms 2390B r4\n5591s hz1 GET 504 2526ms 5364B r2\n5604s bj4 HEAD 504 2651ms 3121B r6\n5633s sh1 HEAD 200 1818ms 9809B r2\n5657s sh8 HEAD 200 2471ms 4111B r6\n5696s sh2 GET 200 1860ms 9797B r1\n5698s sh5 HEAD 200 1148ms 2684B r1\n5717s sh2 GET 409 1000ms 219B r2\n5724s sh5 HEAD 504 1667ms 5963B r9\n5742s hz3 POST 409 2079ms 1875B r2\n5758s hz4 GET 504 2227ms 6192B r5\n5786s gz8 GET 503 424ms 3161B r6\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 12,
+   "n": 265,
+   "length": 243,
+   "output": 8,
+   "raw": "案例 7444-12，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n2788s gz1 HEAD 200 677ms 7650B r8\n2829s sh6 GET 409 1449ms 7650B r5\n2849s hz4 HEAD 200 1856ms 9099B r6\n2850s sh6 GET 503 1577ms 3878B r9\n2879s hz5 HEAD 200 2763ms 4557B r9\n2909s hz3 HEAD 200 673ms 1045B r1\n2914s gz8 HEAD 200 721ms 343B r7\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 13,
+   "n": 163,
+   "length": 140,
+   "output": 8,
+   "raw": "案例 6634-13，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n4665s sh2 GET 200 957ms 323B r9\n4669s bj8 GET 200 1386ms 2831B r2\n4702s bj5 HEAD 200 470ms 5628B r3\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 14,
+   "n": 478,
+   "length": 459,
+   "output": 8,
+   "raw": "案例 6067-14，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n2660s bj6 HEAD 200 1799ms 746B r3\n2671s bj3 GET 504 851ms 2436B r1\n2713s hz6 HEAD 200 2783ms 1660B r9\n2746s sh6 GET 409 343ms 9575B r2\n2757s hz1 GET 200 90ms 5898B r3\n2762s sh1 GET 503 1487ms 1693B r8\n2766s bj4 POST 204 1108ms 191B r4\n2793s gz5 GET 204 1484ms 2962B r4\n2801s sh2 GET 504 1867ms 6841B r5\n2839s sh4 GET 504 2766ms 4889B r3\n2849s bj2 GET 504 1465ms 4322B r3\n2877s sh6 HEAD 200 2070ms 8651B r2\n2907s sh4 POST 200 690ms 7038B r4\n2941s hz3 POST 409 1392ms 619B r6\n2970s gz3 GET 503 2519ms 7106B r3\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 15,
+   "n": 216,
+   "length": 191,
+   "output": 8,
+   "raw": "案例 2911-15，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n4516s sh8 POST 204 991ms 9400B r8\n4557s sh3 POST 304 2025ms 5474B r4\n4580s sh4 HEAD 200 1704ms 1692B r3\n4587s gz4 GET 200 664ms 7599B r9\n4601s sh5 HEAD 204 1584ms 6968B r9\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 16,
+   "n": 453,
+   "length": 435,
+   "output": 8,
+   "raw": "案例 9709-16，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n2575s bj8 POST 504 1134ms 894B r9\n2577s gz7 HEAD 409 1181ms 4530B r6\n2600s bj6 POST 304 2799ms 5766B r5\n2633s bj5 GET 200 2094ms 5996B r4\n2635s hz3 HEAD 409 626ms 1061B r8\n2678s gz1 HEAD 304 2240ms 8583B r7\n2682s bj5 GET 200 1793ms 2974B r2\n2707s hz4 HEAD 204 2108ms 4756B r9\n2734s sh1 POST 504 1148ms 2307B r6\n2747s bj2 GET 504 2635ms 1607B r2\n2785s bj7 HEAD 504 1247ms 1513B r1\n2790s sh4 HEAD 504 2250ms 6954B r8\n2798s sh3 POST 409 1332ms 2111B r7\n2827s hz4 HEAD 504 1308ms 1712B r5\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 17,
+   "n": 456,
+   "length": 455,
+   "output": 8,
+   "raw": "案例 7965-17，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n4604s bj6 GET 200 1995ms 3373B r7\n4622s gz3 POST 504 2525ms 8228B r5\n4626s sh1 POST 304 2683ms 5633B r5\n4660s bj1 POST 304 2559ms 5070B r8\n4661s hz6 GET 503 1640ms 4178B r1\n4701s hz3 HEAD 304 2504ms 4489B r4\n4740s hz2 POST 304 1909ms 9814B r1\n4776s bj5 POST 409 2493ms 7023B r4\n4786s sh2 HEAD 503 469ms 1721B r1\n4820s sh4 HEAD 200 360ms 3310B r5\n4840s gz8 HEAD 200 2198ms 6687B r4\n4846s gz6 POST 504 1785ms 2179B r1\n4851s sh4 GET 204 181ms 5834B r3\n4887s sh1 POST 504 2596ms 470B r3\n4911s sh2 POST 200 2085ms 3B r5\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 18,
+   "n": 210,
+   "length": 190,
+   "output": 8,
+   "raw": "案例 8688-18，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n3000s sh7 HEAD 200 2535ms 6135B r2\n3021s sh3 GET 204 1629ms 4949B r5\n3031s gz6 HEAD 200 892ms 7373B r4\n3058s sh3 GET 200 1448ms 5696B r1\n3093s sh7 GET 503 2599ms 8005B r1\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 19,
+   "n": 563,
+   "length": 560,
+   "output": 8,
+   "raw": "案例 7702-19，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n4029s sh5 GET 200 2518ms 3781B r5\n4065s sh3 HEAD 204 1112ms 4179B r1\n4075s hz7 POST 204 1496ms 9448B r7\n4118s sh8 HEAD 200 2680ms 5404B r1\n4137s sh4 GET 204 86ms 524B r7\n4176s gz7 HEAD 503 340ms 4725B r9\n4185s bj8 GET 504 597ms 7808B r6\n4206s sh5 POST 204 2138ms 5974B r2\n4226s hz5 HEAD 503 2221ms 207B r6\n4244s hz7 POST 504 211ms 939B r1\n4281s sh8 HEAD 304 1662ms 2525B r1\n4285s bj4 HEAD 503 1917ms 4842B r2\n4294s sh8 POST 409 208ms 2120B r8\n4306s sh4 POST 204 1126ms 2527B r5\n4309s gz3 HEAD 503 2580ms 4322B r2\n4322s sh7 GET 200 857ms 5946B r4\n4343s sh3 GET 504 755ms 2359B r4\n4348s gz8 GET 200 1808ms 2725B r1\n4368s hz3 GET 503 2435ms 5535B r3\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 20,
+   "n": 219,
+   "length": 215,
+   "output": 8,
+   "raw": "案例 2965-20，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n5416s sh8 GET 304 2360ms 2963B r3\n5427s hz5 GET 503 975ms 4247B r1\n5448s sh6 GET 200 1623ms 7151B r9\n5468s sh2 HEAD 200 1054ms 8894B r5\n5492s sh1 HEAD 503 315ms 8774B r2\n5494s hz3 POST 200 223ms 452B r1\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 21,
+   "n": 206,
+   "length": 192,
+   "output": 8,
+   "raw": "案例 4424-21，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n2672s bj5 GET 204 2736ms 3908B r5\n2714s gz7 POST 304 606ms 436B r1\n2725s sh2 GET 200 434ms 4495B r3\n2736s sh8 GET 200 2555ms 8648B r4\n2737s gz3 HEAD 200 937ms 515B r9\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 22,
+   "n": 335,
+   "length": 331,
+   "output": 128,
+   "raw": "案例 6080-22，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n4591s hz6 GET 409 204ms 1177B r6\n4621s hz4 HEAD 504 1443ms 4899B r6\n4656s hz1 HEAD 200 1013ms 5036B r9\n4657s gz2 HEAD 200 1279ms 7656B r2\n4664s bj2 GET 503 1958ms 3788B r2\n4680s bj8 POST 200 1230ms 2688B r9\n4704s gz2 HEAD 304 623ms 9815B r6\n4719s sh5 HEAD 200 1868ms 8907B r2\n4760s bj3 POST 304 1618ms 8921B r3\n4795s hz3 GET 200 2533ms 2780B r2\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 23,
+   "n": 675,
+   "length": 652,
+   "output": 8,
+   "raw": "案例 9070-23，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n2007s hz4 POST 409 2365ms 6226B r8\n2008s sh4 POST 409 1502ms 4468B r8\n2047s sh6 POST 204 833ms 1873B r9\n2052s hz8 GET 200 2186ms 4746B r9\n2089s sh5 HEAD 504 1855ms 3451B r1\n2100s sh1 GET 503 2660ms 8010B r4\n2127s gz4 GET 200 1566ms 3840B r6\n2139s sh4 GET 304 846ms 9972B r8\n2180s hz4 POST 504 815ms 7316B r6\n2183s bj2 GET 503 1599ms 9602B r4\n2202s sh8 HEAD 504 1185ms 2027B r2\n2245s hz8 HEAD 200 1725ms 3311B r5\n2261s sh1 GET 200 774ms 8557B r7\n2279s hz1 HEAD 304 1738ms 6775B r2\n2290s sh1 GET 200 2322ms 2764B r8\n2321s gz3 HEAD 200 549ms 8556B r1\n2356s hz2 HEAD 409 1224ms 3836B r9\n2384s gz5 POST 200 2392ms 7742B r4\n2418s bj8 GET 503 2470ms 7015B r2\n2429s bj5 HEAD 200 707ms 3523B r1\n2471s sh7 HEAD 200 2149ms 6614B r1\n2477s bj5 POST 204 1805ms 8483B r2\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 24,
+   "n": 245,
+   "length": 245,
+   "output": 8,
+   "raw": "案例 7050-24，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n1222s hz2 GET 304 1132ms 1628B r1\n1246s gz7 POST 200 2127ms 3119B r4\n1258s gz4 HEAD 304 40ms 3512B r8\n1279s hz2 HEAD 503 539ms 8969B r1\n1283s hz2 POST 504 1784ms 3522B r3\n1305s sh2 HEAD 503 1159ms 1370B r8\n1306s hz5 POST 200 710ms 4188B r5\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 25,
+   "n": 422,
+   "length": 404,
+   "output": 8,
+   "raw": "案例 6718-25，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n2885s hz3 GET 200 289ms 4784B r6\n2915s gz4 HEAD 409 2203ms 9197B r8\n2930s sh8 HEAD 200 1160ms 3007B r2\n2962s sh4 GET 200 2728ms 3644B r9\n3000s hz6 GET 409 1332ms 4793B r6\n3001s bj4 POST 304 302ms 61B r5\n3004s bj5 POST 200 990ms 6788B r4\n3006s gz5 POST 304 2192ms 2321B r4\n3038s bj5 HEAD 504 1385ms 1519B r5\n3041s gz2 GET 200 1045ms 8552B r6\n3074s hz1 POST 304 2779ms 6048B r1\n3112s hz6 HEAD 200 1782ms 1180B r9\n3136s gz2 HEAD 504 2367ms 5453B r6\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 26,
+   "n": 277,
+   "length": 268,
+   "output": 128,
+   "raw": "案例 3872-26，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n4358s gz7 GET 200 258ms 3309B r8\n4364s gz1 GET 200 214ms 5256B r9\n4399s sh1 POST 204 404ms 21B r5\n4429s sh4 POST 200 1213ms 6161B r4\n4453s sh8 POST 504 1281ms 2914B r3\n4459s hz6 POST 504 1683ms 9993B r2\n4480s bj6 GET 200 339ms 7837B r7\n4506s hz2 HEAD 409 2395ms 8043B r7\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 27,
+   "n": 307,
+   "length": 294,
+   "output": 8,
+   "raw": "案例 9959-27，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n1597s sh7 HEAD 204 1458ms 3703B r3\n1614s gz5 POST 200 2210ms 5562B r4\n1642s sh1 POST 200 945ms 9080B r6\n1673s sh6 POST 503 226ms 6200B r7\n1692s gz3 GET 503 200ms 6378B r3\n1724s gz6 HEAD 409 1401ms 7052B r7\n1729s sh4 POST 504 2792ms 3547B r9\n1763s bj6 POST 304 1305ms 7829B r7\n1800s bj6 HEAD 204 2719ms 8806B r9\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 28,
+   "n": 191,
+   "length": 188,
+   "output": 8,
+   "raw": "案例 2074-28，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n1042s hz1 POST 504 1326ms 3143B r2\n1063s sh8 HEAD 200 809ms 5902B r3\n1094s sh1 HEAD 200 2023ms 9537B r4\n1125s bj5 HEAD 200 2748ms 6451B r9\n1168s gz5 HEAD 204 87ms 5095B r1\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 29,
+   "n": 216,
+   "length": 198,
+   "output": 8,
+   "raw": "案例 2140-29，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n2633s sh5 GET 200 1403ms 9061B r4\n2655s hz7 HEAD 503 1565ms 8760B r3\n2672s gz6 GET 504 2344ms 5097B r2\n2686s sh8 GET 409 2281ms 3846B r5\n2695s gz7 POST 504 1966ms 2108B r8\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 30,
+   "n": 835,
+   "length": 808,
+   "output": 128,
+   "raw": "案例 8761-30，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n2182s gz7 POST 200 1305ms 5579B r2\n2196s sh2 GET 503 2788ms 1451B r9\n2222s bj1 POST 204 760ms 3400B r7\n2264s bj6 POST 204 2306ms 9881B r5\n2270s gz6 HEAD 200 1665ms 7206B r4\n2307s sh6 GET 304 309ms 480B r9\n2338s bj7 HEAD 204 1796ms 4049B r9\n2351s sh2 GET 200 2775ms 944B r9\n2377s sh7 HEAD 503 2475ms 1066B r8\n2395s bj4 GET 504 1656ms 340B r1\n2427s sh5 HEAD 409 1093ms 3126B r5\n2435s sh2 GET 204 1189ms 3917B r5\n2439s hz2 GET 504 2201ms 6206B r5\n2479s bj1 POST 304 1097ms 1371B r7\n2508s sh8 HEAD 503 1953ms 2889B r5\n2529s gz4 HEAD 200 531ms 7745B r5\n2555s bj1 GET 200 2100ms 6089B r2\n2581s gz1 GET 200 2683ms 5631B r6\n2623s hz8 POST 503 1223ms 9896B r5\n2666s sh1 POST 503 934ms 5561B r1\n2708s hz6 POST 200 1435ms 7131B r8\n2741s sh7 GET 504 2648ms 4789B r9\n2753s bj1 POST 304 1684ms 7029B r8\n2783s hz8 GET 409 2466ms 447B r3\n2817s gz7 POST 504 27ms 2905B r7\n2860s bj7 HEAD 504 516ms 7812B r5\n2862s hz6 GET 503 262ms 6929B r1\n2878s sh4 GET 503 2619ms 5963B r7\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 31,
+   "n": 427,
+   "length": 406,
+   "output": 8,
+   "raw": "案例 9228-31，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n5567s sh3 POST 503 2753ms 2975B r8\n5594s sh6 HEAD 200 2449ms 9159B r5\n5607s gz5 POST 503 1172ms 6427B r1\n5623s sh8 GET 200 240ms 8053B r7\n5625s sh3 HEAD 409 2231ms 7569B r3\n5629s gz5 HEAD 200 1916ms 8446B r7\n5646s sh1 HEAD 304 1588ms 1781B r7\n5657s gz7 POST 504 481ms 7493B r5\n5688s bj7 HEAD 409 2222ms 2275B r3\n5725s sh1 GET 200 2379ms 7474B r3\n5727s sh1 POST 409 717ms 9073B r1\n5755s bj2 GET 200 1491ms 5291B r1\n5759s sh1 GET 200 2205ms 5262B r2\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 32,
+   "n": 150,
+   "length": 136,
+   "output": 128,
+   "raw": "案例 3262-32，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n1802s sh3 POST 200 1656ms 5977B r2\n1833s gz8 HEAD 503 752ms 1012B r3\n1839s gz5 POST 409 2551ms 7126B r2\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 33,
+   "n": 186,
+   "length": 161,
+   "output": 8,
+   "raw": "案例 3511-33，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n3922s sh4 POST 200 1045ms 9249B r6\n3957s hz1 HEAD 200 2291ms 1371B r7\n3982s hz4 HEAD 304 985ms 822B r3\n4015s bj1 POST 200 531ms 9871B r2\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 34,
+   "n": 420,
+   "length": 404,
+   "output": 8,
+   "raw": "案例 2736-34，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n2719s sh5 GET 304 725ms 4193B r1\n2757s hz8 POST 304 1436ms 9589B r1\n2759s sh5 HEAD 200 567ms 6211B r4\n2797s bj2 POST 204 880ms 9008B r5\n2798s hz1 HEAD 200 2698ms 5222B r9\n2813s sh4 GET 204 1220ms 2839B r7\n2820s hz3 HEAD 504 627ms 6419B r2\n2827s hz5 HEAD 503 242ms 7713B r9\n2853s bj3 GET 200 1380ms 8450B r9\n2881s gz2 HEAD 504 534ms 9442B r9\n2913s gz6 HEAD 200 1061ms 8507B r8\n2935s bj1 HEAD 304 467ms 3201B r6\n2946s sh8 POST 200 1149ms 8220B r1\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 35,
+   "n": 292,
+   "length": 268,
+   "output": 128,
+   "raw": "案例 2127-35，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n2669s sh4 POST 503 2646ms 5658B r6\n2699s sh3 GET 503 2399ms 1429B r5\n2702s bj7 POST 409 62ms 730B r9\n2745s hz2 HEAD 204 1992ms 9685B r4\n2785s sh3 POST 409 2445ms 3292B r3\n2816s bj1 GET 504 1287ms 2553B r5\n2847s bj8 HEAD 200 1059ms 6661B r1\n2885s sh1 GET 200 2792ms 3938B r8\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 36,
+   "n": 311,
+   "length": 292,
+   "output": 8,
+   "raw": "案例 7593-36，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n5527s sh8 HEAD 200 1121ms 9178B r4\n5528s sh3 HEAD 504 872ms 4920B r3\n5548s sh3 HEAD 200 584ms 3095B r6\n5551s sh2 GET 304 1012ms 3008B r4\n5559s gz2 HEAD 200 817ms 2044B r4\n5560s gz3 GET 304 1398ms 307B r6\n5578s sh3 HEAD 200 1982ms 3378B r4\n5604s hz7 HEAD 409 857ms 2646B r1\n5609s sh2 GET 200 33ms 1390B r6\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 37,
+   "n": 177,
+   "length": 167,
+   "output": 8,
+   "raw": "案例 9712-37，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n1823s sh7 GET 200 401ms 4714B r9\n1842s sh1 POST 200 319ms 7056B r2\n1872s bj3 GET 200 2541ms 7862B r3\n1883s sh6 GET 304 802ms 8952B r8\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 38,
+   "n": 220,
+   "length": 217,
+   "output": 128,
+   "raw": "案例 7984-38，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n5522s sh7 HEAD 504 427ms 463B r4\n5539s sh6 GET 504 1678ms 9185B r9\n5542s bj4 POST 200 417ms 6337B r5\n5551s sh8 POST 204 2575ms 9626B r3\n5574s gz7 GET 204 1890ms 8134B r7\n5614s sh3 HEAD 204 922ms 4165B r3\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 39,
+   "n": 731,
+   "length": 727,
+   "output": 8,
+   "raw": "案例 9046-39，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n3719s sh5 POST 200 1609ms 9499B r6\n3746s sh8 HEAD 504 1171ms 1245B r9\n3765s sh1 HEAD 204 488ms 9739B r4\n3799s gz4 HEAD 204 588ms 3122B r9\n3804s sh7 HEAD 504 2189ms 6734B r6\n3841s sh3 HEAD 200 2742ms 7484B r4\n3858s hz4 HEAD 200 2713ms 3472B r5\n3873s bj7 POST 409 586ms 9963B r3\n3890s sh3 GET 304 1426ms 1843B r2\n3892s bj6 GET 200 247ms 2896B r2\n3898s bj1 HEAD 204 2210ms 976B r5\n3916s sh7 HEAD 200 1587ms 7402B r1\n3925s gz1 GET 204 2212ms 3839B r1\n3931s bj1 HEAD 200 1025ms 9977B r9\n3944s gz8 POST 204 1924ms 5331B r9\n3954s sh6 GET 409 113ms 8291B r7\n3960s sh4 GET 200 2788ms 5799B r3\n3995s gz7 POST 200 1560ms 6758B r9\n4037s gz4 GET 304 1651ms 1843B r3\n4063s bj6 GET 504 434ms 5771B r1\n4079s hz3 HEAD 409 2645ms 1437B r7\n4097s gz5 HEAD 409 727ms 761B r5\n4132s gz2 HEAD 200 1654ms 298B r1\n4156s hz3 POST 503 2265ms 5151B r5\n4183s hz7 GET 204 1812ms 2736B r7\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 40,
+   "n": 707,
+   "length": 702,
+   "output": 128,
+   "raw": "案例 6696-40，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n2397s hz2 POST 503 2795ms 1159B r3\n2414s bj2 GET 200 2768ms 8682B r4\n2429s sh4 HEAD 200 381ms 5194B r3\n2434s hz1 GET 200 2085ms 7775B r3\n2476s sh4 HEAD 200 2217ms 4072B r6\n2488s hz4 GET 503 1889ms 8675B r7\n2511s sh5 GET 200 262ms 3778B r3\n2549s gz5 GET 200 2447ms 1451B r9\n2588s bj2 POST 200 1866ms 3453B r7\n2603s gz4 GET 304 2609ms 9177B r9\n2646s hz2 GET 503 2381ms 6144B r1\n2652s bj4 POST 200 2795ms 6122B r1\n2678s bj3 GET 409 127ms 9745B r4\n2713s sh5 POST 503 1233ms 7987B r1\n2716s sh7 GET 503 957ms 6145B r6\n2756s sh2 POST 503 672ms 2653B r2\n2768s sh5 HEAD 200 2409ms 9785B r7\n2809s gz6 GET 200 2740ms 8964B r5\n2843s gz3 HEAD 204 1359ms 306B r2\n2862s hz6 HEAD 204 688ms 8207B r1\n2872s gz4 GET 504 571ms 2458B r6\n2898s gz4 POST 409 224ms 9716B r5\n2903s hz3 POST 503 1661ms 4297B r2\n2919s hz3 GET 304 2421ms 8703B r5\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 41,
+   "n": 185,
+   "length": 163,
+   "output": 8,
+   "raw": "案例 7838-41，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n3914s sh8 HEAD 204 2356ms 4829B r2\n3938s hz7 GET 503 584ms 474B r6\n3973s hz8 POST 200 2616ms 6181B r2\n3987s hz1 HEAD 304 1970ms 6122B r9\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 42,
+   "n": 242,
+   "length": 239,
+   "output": 128,
+   "raw": "案例 6531-42，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n2805s gz1 POST 304 690ms 55B r9\n2811s bj1 GET 409 549ms 6512B r1\n2822s sh6 HEAD 200 1750ms 1039B r1\n2823s sh1 GET 204 963ms 1583B r3\n2852s sh7 GET 304 184ms 1827B r3\n2882s sh2 GET 200 1947ms 3761B r3\n2925s gz6 GET 204 1429ms 4172B r1\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 43,
+   "n": 423,
+   "length": 400,
+   "output": 8,
+   "raw": "案例 6647-43，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n5799s bj5 POST 503 661ms 3057B r2\n5803s hz3 POST 503 393ms 9112B r1\n5835s gz4 GET 503 2754ms 6290B r7\n5870s sh1 HEAD 409 348ms 9718B r4\n5898s sh1 HEAD 409 2664ms 808B r1\n5934s bj2 HEAD 204 306ms 6383B r3\n5936s gz8 HEAD 304 2512ms 2346B r6\n5955s sh7 HEAD 204 1133ms 4806B r3\n5991s gz5 HEAD 304 2624ms 5375B r6\n6005s sh7 POST 503 1502ms 4498B r2\n6028s gz6 HEAD 200 934ms 1985B r4\n6036s sh2 HEAD 504 1034ms 2563B r2\n6071s hz3 HEAD 200 2284ms 267B r9\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 44,
+   "n": 552,
+   "length": 537,
+   "output": 8,
+   "raw": "案例 7958-44，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n4994s bj6 POST 204 2463ms 3630B r8\n5007s gz3 GET 409 644ms 9527B r9\n5027s sh5 HEAD 504 2583ms 8077B r3\n5034s sh8 HEAD 200 1859ms 345B r1\n5049s sh5 HEAD 503 646ms 5925B r7\n5074s gz3 HEAD 503 2544ms 2241B r1\n5081s gz5 GET 200 1575ms 6785B r2\n5093s bj1 POST 204 836ms 1532B r5\n5095s sh2 HEAD 304 1750ms 555B r1\n5132s sh2 POST 503 894ms 3391B r5\n5150s hz5 HEAD 200 577ms 9412B r4\n5164s hz6 HEAD 304 1836ms 8083B r3\n5180s sh2 POST 409 2660ms 3362B r2\n5216s hz6 GET 200 750ms 6610B r2\n5231s gz8 HEAD 200 1078ms 8908B r9\n5259s sh2 HEAD 409 271ms 8971B r9\n5284s hz5 HEAD 200 1070ms 1228B r1\n5297s hz1 HEAD 503 2175ms 4481B r9\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 45,
+   "n": 794,
+   "length": 787,
+   "output": 8,
+   "raw": "案例 7275-45，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n2077s gz1 HEAD 200 2658ms 6486B r7\n2102s sh6 HEAD 200 1145ms 8027B r3\n2128s gz6 GET 409 1438ms 9391B r7\n2160s bj1 POST 304 936ms 4370B r2\n2167s hz7 HEAD 200 375ms 9965B r2\n2202s gz2 HEAD 200 1336ms 4542B r4\n2240s bj5 POST 503 2755ms 4067B r8\n2274s sh3 HEAD 504 2424ms 650B r3\n2286s hz7 HEAD 409 1696ms 8740B r3\n2324s sh6 GET 504 2646ms 7319B r7\n2331s bj2 GET 200 872ms 6483B r7\n2372s sh6 POST 504 1045ms 6862B r2\n2407s sh2 GET 200 504ms 7054B r1\n2442s gz6 POST 200 2106ms 3864B r1\n2483s sh1 POST 503 1288ms 8858B r5\n2499s sh6 GET 200 2203ms 1035B r1\n2509s sh1 POST 304 2655ms 8521B r8\n2546s hz6 POST 200 700ms 166B r9\n2585s sh8 POST 304 1127ms 4079B r8\n2623s hz8 POST 409 383ms 7298B r5\n2629s sh3 POST 200 849ms 7146B r5\n2643s sh3 POST 503 2612ms 6184B r8\n2646s sh4 GET 304 2378ms 2020B r8\n2654s hz8 HEAD 200 2211ms 7019B r4\n2671s bj8 POST 204 2572ms 2248B r9\n2691s bj3 GET 200 2041ms 1693B r7\n2692s sh7 POST 200 1596ms 9263B r8\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 46,
+   "n": 150,
+   "length": 141,
+   "output": 8,
+   "raw": "案例 5769-46，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n6004s sh3 GET 200 2046ms 1637B r6\n6016s gz2 HEAD 503 2798ms 3477B r6\n6032s hz5 POST 200 2526ms 5680B r3\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 47,
+   "n": 242,
+   "length": 218,
+   "output": 8,
+   "raw": "案例 3943-47，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n2762s sh6 GET 304 1522ms 5788B r9\n2764s sh1 GET 200 440ms 3050B r2\n2777s sh1 HEAD 204 892ms 6627B r7\n2790s gz2 POST 200 2646ms 3267B r1\n2803s hz4 POST 304 552ms 6162B r7\n2824s sh7 POST 200 2435ms 6641B r7\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 48,
+   "n": 211,
+   "length": 188,
+   "output": 8,
+   "raw": "案例 2924-48，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n3584s bj5 GET 200 1073ms 7759B r9\n3614s bj5 HEAD 204 810ms 6052B r4\n3657s gz7 HEAD 204 263ms 8023B r2\n3673s gz3 HEAD 409 602ms 8484B r1\n3679s gz3 GET 204 1827ms 2818B r8\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 49,
+   "n": 268,
+   "length": 243,
+   "output": 8,
+   "raw": "案例 6959-49，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n3348s hz2 POST 204 1763ms 2950B r6\n3370s gz6 HEAD 503 286ms 5193B r5\n3374s sh5 POST 204 1621ms 5799B r5\n3383s hz5 POST 204 2664ms 8006B r2\n3394s sh3 POST 200 2263ms 2028B r2\n3405s hz7 POST 304 1004ms 843B r5\n3439s gz6 POST 204 2622ms 554B r3\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 50,
+   "n": 165,
+   "length": 163,
+   "output": 8,
+   "raw": "案例 7035-50，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n3563s gz4 POST 204 787ms 3073B r7\n3582s gz7 HEAD 200 1385ms 9164B r1\n3595s gz7 GET 200 2734ms 2555B r6\n3603s sh2 POST 200 1421ms 2214B r7\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 51,
+   "n": 314,
+   "length": 295,
+   "output": 8,
+   "raw": "案例 2188-51，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n3417s sh3 GET 304 1927ms 4363B r2\n3434s sh5 HEAD 200 2408ms 3312B r3\n3455s gz2 GET 304 1439ms 257B r7\n3486s bj5 HEAD 304 729ms 4964B r1\n3500s sh4 HEAD 200 793ms 4890B r6\n3503s hz6 GET 304 2697ms 9210B r6\n3521s bj6 GET 200 1526ms 4058B r6\n3539s gz6 HEAD 200 992ms 4529B r4\n3548s hz4 GET 200 1471ms 1169B r5\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 52,
+   "n": 245,
+   "length": 242,
+   "output": 128,
+   "raw": "案例 3979-52，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n3292s hz6 HEAD 503 984ms 7949B r7\n3294s hz8 POST 304 1593ms 2559B r3\n3300s sh2 POST 200 1146ms 8841B r2\n3330s bj6 GET 204 416ms 5778B r4\n3362s sh8 GET 200 1788ms 5524B r8\n3383s gz3 HEAD 504 534ms 9402B r5\n3393s sh8 GET 204 408ms 2862B r5\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 53,
+   "n": 380,
+   "length": 359,
+   "output": 8,
+   "raw": "案例 4261-53，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n3057s sh8 GET 200 657ms 4565B r3\n3071s hz8 GET 504 357ms 8162B r2\n3108s gz2 HEAD 200 2791ms 3180B r6\n3117s hz7 HEAD 304 1325ms 1179B r7\n3156s hz2 POST 200 2485ms 1032B r6\n3186s sh1 HEAD 504 250ms 2919B r1\n3211s bj4 HEAD 204 1427ms 4566B r2\n3218s hz2 POST 409 1851ms 884B r4\n3222s hz4 HEAD 200 2334ms 5546B r9\n3260s sh2 GET 503 1874ms 4528B r4\n3263s sh1 HEAD 304 577ms 7738B r8\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 54,
+   "n": 293,
+   "length": 273,
+   "output": 128,
+   "raw": "案例 5400-54，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n1140s gz1 GET 503 1443ms 5269B r5\n1175s sh8 GET 504 1328ms 4457B r2\n1182s sh3 HEAD 409 2489ms 3380B r2\n1213s bj2 GET 200 2147ms 3258B r4\n1215s sh5 POST 504 569ms 5453B r3\n1221s gz4 HEAD 200 2683ms 6407B r4\n1257s gz8 HEAD 200 1007ms 200B r4\n1289s hz6 POST 200 216ms 4494B r9\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 55,
+   "n": 557,
+   "length": 540,
+   "output": 8,
+   "raw": "案例 7447-55，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n4950s bj1 HEAD 200 1973ms 4893B r7\n4978s sh5 POST 304 238ms 9695B r6\n5015s hz8 POST 304 2679ms 3188B r6\n5049s gz4 HEAD 204 214ms 3042B r2\n5077s gz6 GET 200 170ms 4406B r1\n5078s sh5 POST 200 1345ms 961B r6\n5079s sh5 GET 504 2375ms 113B r9\n5103s bj3 HEAD 200 698ms 132B r3\n5111s hz2 GET 409 1559ms 2427B r1\n5119s sh8 POST 200 2728ms 2257B r5\n5150s bj8 POST 409 1219ms 8118B r8\n5181s bj2 HEAD 504 2769ms 7627B r1\n5203s gz7 POST 409 1990ms 6089B r6\n5225s hz3 POST 304 2485ms 5410B r5\n5248s sh1 POST 204 1138ms 4679B r3\n5250s gz4 GET 304 2019ms 5823B r5\n5292s hz6 GET 204 2472ms 1609B r4\n5330s gz7 HEAD 503 501ms 6687B r5\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 56,
+   "n": 416,
+   "length": 398,
+   "output": 128,
+   "raw": "案例 8947-56，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n2780s sh8 HEAD 200 878ms 4372B r1\n2785s bj3 GET 409 379ms 5846B r2\n2821s gz3 GET 503 799ms 281B r5\n2840s gz1 GET 304 1086ms 153B r3\n2864s sh4 POST 409 2434ms 8632B r4\n2891s gz2 GET 504 1962ms 661B r7\n2908s sh2 HEAD 304 458ms 79B r8\n2934s bj3 POST 409 2439ms 7255B r3\n2974s sh7 GET 504 1258ms 5132B r5\n2979s sh3 POST 204 2565ms 513B r6\n3005s gz2 GET 304 1493ms 8411B r5\n3037s hz8 POST 204 2220ms 9947B r2\n3068s sh3 POST 200 2595ms 8579B r3\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 57,
+   "n": 230,
+   "length": 212,
+   "output": 8,
+   "raw": "案例 7147-57，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n4719s bj4 GET 200 1480ms 3758B r6\n4732s sh2 GET 200 2493ms 41B r6\n4775s hz4 GET 409 641ms 1116B r4\n4800s gz2 GET 503 1422ms 7865B r1\n4830s gz8 GET 200 168ms 6863B r4\n4873s gz2 GET 204 730ms 3570B r5\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 58,
+   "n": 728,
+   "length": 707,
+   "output": 8,
+   "raw": "案例 8452-58，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n1186s hz7 POST 200 1668ms 2892B r4\n1207s bj6 HEAD 504 2602ms 6874B r5\n1238s hz3 HEAD 409 1431ms 1675B r2\n1249s bj7 GET 200 851ms 873B r9\n1286s hz7 GET 504 434ms 3864B r8\n1295s gz7 HEAD 304 2621ms 1018B r5\n1311s gz4 GET 200 2210ms 1660B r2\n1328s hz4 HEAD 204 218ms 7001B r9\n1339s hz4 POST 304 1203ms 1914B r2\n1355s sh5 HEAD 204 2146ms 7844B r5\n1384s sh4 POST 304 973ms 395B r3\n1414s sh8 HEAD 200 1167ms 1717B r4\n1416s bj2 POST 504 2475ms 1784B r7\n1434s sh1 HEAD 200 2088ms 7998B r8\n1449s bj1 HEAD 409 1581ms 6590B r3\n1457s hz3 POST 204 2502ms 7044B r4\n1472s bj2 GET 304 2234ms 3270B r1\n1501s hz7 GET 200 283ms 1729B r2\n1505s hz6 POST 200 1627ms 7190B r1\n1522s hz7 GET 409 323ms 8744B r6\n1552s hz8 HEAD 204 2055ms 3798B r2\n1579s gz6 GET 204 1649ms 2314B r5\n1609s sh2 POST 504 2688ms 4896B r6\n1630s hz2 POST 200 1472ms 6210B r5\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 59,
+   "n": 864,
+   "length": 864,
+   "output": 8,
+   "raw": "案例 3602-59，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n3198s sh1 GET 200 69ms 7777B r3\n3227s hz4 GET 504 1622ms 3851B r9\n3266s sh3 POST 503 2736ms 366B r5\n3278s hz4 HEAD 200 1127ms 6341B r4\n3309s bj2 GET 304 2022ms 2940B r8\n3327s bj8 HEAD 200 2693ms 3691B r7\n3331s hz1 POST 304 2796ms 571B r2\n3337s hz5 HEAD 504 2148ms 8633B r7\n3380s sh2 POST 409 2681ms 8415B r1\n3401s sh3 HEAD 503 1669ms 7948B r7\n3402s hz3 HEAD 200 1873ms 6709B r1\n3404s sh6 HEAD 504 1977ms 4405B r9\n3409s gz3 GET 503 2489ms 2208B r5\n3450s hz5 HEAD 304 1537ms 4636B r1\n3475s hz4 POST 409 1397ms 4002B r9\n3482s bj4 POST 204 2471ms 2029B r2\n3515s bj3 HEAD 409 2386ms 9439B r5\n3521s sh5 POST 504 2627ms 7273B r5\n3553s sh6 GET 204 1282ms 4801B r8\n3572s gz3 HEAD 503 2437ms 8270B r9\n3574s gz2 HEAD 204 2227ms 3486B r5\n3596s sh8 GET 200 2287ms 6636B r5\n3608s sh2 GET 304 2716ms 2447B r3\n3623s sh1 POST 204 1586ms 9017B r3\n3640s sh6 HEAD 200 1827ms 1741B r9\n3654s sh4 GET 409 2528ms 2406B r1\n3694s gz8 POST 204 692ms 4454B r9\n3695s sh1 GET 503 751ms 8731B r9\n3711s bj8 POST 204 2623ms 2332B r7\n3752s hz5 POST 304 843ms 137B r2\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 60,
+   "n": 861,
+   "length": 856,
+   "output": 8,
+   "raw": "案例 4295-60，页面刷新后昵称回退。服务 /profile，下列为同一用户在不同时间发出的请求。\n2297s gz2 HEAD 409 2312ms 3865B r6\n2332s sh1 POST 200 940ms 6280B r2\n2361s sh4 HEAD 200 2535ms 666B r3\n2395s sh5 POST 200 1957ms 383B r8\n2398s sh8 POST 503 153ms 8161B r1\n2423s bj1 POST 304 1834ms 1800B r1\n2433s sh8 POST 504 1076ms 1320B r7\n2437s gz1 HEAD 304 2107ms 7537B r8\n2459s sh6 POST 409 784ms 5489B r1\n2488s hz3 GET 304 739ms 5263B r9\n2497s bj1 GET 200 953ms 9425B r4\n2530s bj5 POST 504 241ms 3925B r4\n2539s sh1 POST 503 1307ms 9243B r7\n2565s hz4 HEAD 304 388ms 4672B r1\n2590s hz1 POST 200 424ms 2084B r4\n2626s gz1 HEAD 409 1305ms 8988B r7\n2634s sh8 GET 200 2154ms 5120B r4\n2647s bj3 GET 200 2787ms 5423B r8\n2687s sh6 GET 200 413ms 2605B r3\n2714s gz8 GET 200 1283ms 8354B r9\n2738s gz3 HEAD 200 1290ms 5908B r4\n2777s sh6 POST 200 443ms 5567B r3\n2799s sh7 HEAD 409 2438ms 9107B r9\n2805s sh3 GET 200 1525ms 3724B r8\n2847s sh7 HEAD 504 1616ms 9552B r6\n2851s sh7 HEAD 503 1711ms 9208B r7\n2883s sh3 GET 503 1048ms 4775B r2\n2900s bj4 GET 200 1099ms 5691B r6\n2909s sh4 POST 200 1207ms 6204B r5\n2942s sh1 GET 204 1026ms 3712B r9\n\n哪些观察与副本不同步相符？只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 61,
+   "n": 132,
+   "length": 116,
+   "output": 8,
+   "raw": "案例 6821-61，导出的发票未更新。服务 /invoice，下列为同一用户在不同时间发出的请求。\n4400s sh6 POST 304 2616ms 8083B r1\n4408s gz5 POST 204 2286ms 3473B r2\n\n给出一个用于判别缓存过期或后端延迟的检查。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 62,
+   "n": 478,
+   "length": 458,
+   "output": 8,
+   "raw": "案例 4258-62，收银台的状态长时间没有变化。服务 /payment，下列为同一用户在不同时间发出的请求。\n5093s gz8 POST 503 984ms 9698B r4\n5094s hz6 HEAD 503 151ms 903B r1\n5113s bj1 GET 204 2556ms 3816B r8\n5130s sh6 HEAD 504 993ms 8690B r8\n5171s sh6 HEAD 409 1016ms 1586B r5\n5208s bj1 HEAD 409 2593ms 7618B r9\n5221s sh3 HEAD 200 1089ms 8575B r2\n5255s gz3 POST 503 488ms 2748B r8\n5291s sh4 GET 409 46ms 3459B r7\n5323s sh3 HEAD 503 908ms 2514B r2\n5361s bj3 POST 200 2003ms 1923B r3\n5402s hz8 HEAD 200 1399ms 2724B r7\n5437s gz7 POST 503 1651ms 1821B r8\n5471s bj7 POST 409 1800ms 1788B r6\n5482s sh2 POST 304 1304ms 8410B r7\n\n先列事实，再给出避免重复提交的建议。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 63,
+   "n": 730,
+   "length": 729,
+   "output": 8,
+   "raw": "案例 7279-63，工单列表偶尔出现空页。服务 /support，下列为同一用户在不同时间发出的请求。\n5623s sh3 HEAD 504 1665ms 9846B r9\n5624s hz7 GET 204 2237ms 9719B r9\n5642s sh2 POST 304 1628ms 4754B r7\n5646s bj2 POST 200 1163ms 1414B r5\n5671s bj5 POST 200 1423ms 2436B r1\n5695s sh3 GET 204 1879ms 2808B r1\n5718s sh1 POST 504 151ms 1106B r6\n5756s gz1 GET 304 2227ms 8385B r8\n5783s bj8 GET 409 201ms 1600B r9\n5811s bj4 POST 200 2409ms 3164B r3\n5827s bj4 POST 304 1982ms 4970B r5\n5847s bj2 POST 503 1819ms 1721B r7\n5858s gz5 HEAD 200 2702ms 703B r3\n5890s bj6 HEAD 204 1027ms 2396B r7\n5904s sh3 POST 409 566ms 9905B r4\n5923s sh2 GET 204 2654ms 7053B r2\n5949s sh5 HEAD 200 811ms 5066B r9\n5970s hz7 HEAD 504 762ms 7299B r5\n6009s gz1 HEAD 200 1940ms 2790B r5\n6031s bj2 GET 409 2502ms 420B r7\n6043s gz7 POST 200 2332ms 3424B r4\n6058s sh4 HEAD 200 2631ms 8673B r9\n6060s sh2 HEAD 200 2312ms 5194B r1\n6061s hz1 POST 304 223ms 1582B r9\n6066s hz4 HEAD 200 1907ms 2336B r9\n\n归纳返回空结果时应该收集的诊断字段。只根据以上信息回答，缺失的信息请标出。\n答："
+  }
+ ],
+ "warmup": [
+  {
+   "id": 64,
+   "n": 173,
+   "length": 162,
+   "output": 8,
+   "raw": "案例 8383-64，更新后无法查询到商品库存。服务 /warehouse，下列为同一用户在不同时间发出的请求。\n4788s bj4 GET 503 807ms 7826B r4\n4799s hz3 GET 200 686ms 7652B r6\n4812s gz8 GET 304 1673ms 8389B r6\n4842s bj7 POST 200 915ms 9048B r3\n\n列出影响范围和接下来需要的证据。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 65,
+   "n": 273,
+   "length": 267,
+   "output": 8,
+   "raw": "案例 3602-65，结算结果不确定。服务 /checkout，下列为同一用户在不同时间发出的请求。\n5838s bj8 HEAD 304 265ms 7887B r1\n5877s hz7 HEAD 503 1003ms 4039B r9\n5897s gz1 HEAD 200 976ms 6231B r2\n5928s sh5 POST 304 576ms 2878B r5\n5970s hz6 POST 304 222ms 2234B r3\n5981s sh7 POST 200 1214ms 6164B r2\n6015s sh8 GET 200 596ms 9378B r1\n6033s gz5 POST 200 2647ms 6408B r9\n\n解释下单记录出现重复时应先核查什么。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 66,
+   "n": 372,
+   "length": 346,
+   "output": 8,
+   "raw": "案例 3183-66，物流查询间歇失败。服务 /tracking，下列为同一用户在不同时间发出的请求。\n4859s bj3 HEAD 304 75ms 1427B r7\n4875s bj2 GET 200 2281ms 4768B r9\n4918s hz4 GET 200 106ms 1461B r8\n4957s sh6 GET 200 1838ms 9947B r6\n4991s sh3 GET 409 1315ms 7563B r4\n5014s sh5 HEAD 503 2262ms 5507B r7\n5044s gz5 HEAD 504 2158ms 14B r5\n5087s sh5 POST 504 564ms 4515B r3\n5114s sh8 HEAD 409 793ms 126B r6\n5144s sh6 HEAD 409 1857ms 4418B r7\n5187s hz4 POST 200 986ms 9922B r4\n\n比较成功与失败请求的区域和耗时。只根据以上信息回答，缺失的信息请标出。\n答："
+  },
+  {
+   "id": 67,
+   "n": 488,
+   "length": 484,
+   "output": 8,
+   "raw": "案例 2110-67，配送时段页面打不开。服务 /delivery，下列为同一用户在不同时间发出的请求。\n2344s sh4 HEAD 204 489ms 7273B r2\n2345s bj5 HEAD 504 1974ms 799B r3\n2354s hz4 HEAD 204 1868ms 5242B r4\n2369s gz1 GET 200 1373ms 7279B r3\n2370s sh4 HEAD 204 1695ms 7489B r5\n2388s bj2 HEAD 504 2519ms 5526B r6\n2429s bj3 GET 200 2294ms 961B r1\n2445s hz4 GET 304 2609ms 2225B r3\n2488s bj7 HEAD 200 2404ms 9669B r9\n2490s gz2 GET 200 1585ms 7660B r7\n2530s gz1 HEAD 409 298ms 2970B r9\n2532s sh2 POST 504 1785ms 1138B r5\n2540s gz1 GET 504 2469ms 8288B r2\n2568s sh2 GET 204 2539ms 6624B r6\n2591s hz1 GET 200 586ms 6603B r8\n2596s hz2 GET 200 798ms 1792B r4\n\n说明哪些观测可以排除客户端超时。只根据以上信息回答，缺失的信息请标出。\n答："
+  }
+ ]
+}

@@ -17,3 +17,5 @@ if __name__ == "__main__":
         run(f"experiments/{name}/verify.py")
     run("kernels/decode/verify.py")
     run("kernels/mixed-decode/test_recompute.py")
+    run("experiments/capacity/test_capacity.py")
+    run("experiments/capacity/capacity.py")

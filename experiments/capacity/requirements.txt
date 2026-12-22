@@ -1,0 +1,5 @@
+vllm==0.32.0
+psutil
+aiohttp
+nvidia-ml-py
+tokenizers
