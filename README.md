@@ -4,7 +4,7 @@
 
 这个仓库在 **vLLM V1** 上实现了可切换的调度策略，用同一批请求比较流式输出、首 token 延迟和达标吞吐。模型为 Qwen3-4B BF16。双卡实验用两张 RTX 4090 做张量并行（TP=2），单卡实验单列。
 
-[调度器](native/latency_scheduler.py) · [预算计算](native/budget.py) · [启动和复测](native/README.md) · [离线核验](verify.py)
+[调度器](native/latency_scheduler.py) · [预算计算](native/budget.py) · [Triton 分页解码](kernels/decode/README.md) · [启动和复测](native/README.md) · [离线核验](verify.py)
 
 ## 先看一条请求
 
@@ -32,6 +32,17 @@
 - **预算选择**。`mixed512` 只限制同时有解码和待处理输入的步骤。`balanced` 用校准耗时、已等待时间与在途工作选档。`stepfit` 再估算算完队首输入所需的精确总量，仅在剩余时限内可以收尾时尝试放宽预算。
 - **通信诊断**。在独立探针中对齐两卡 [NCCL 集合通信](native/collectives.py) 和 [逐次内核时间线](native/route_probe.py)。292 对 AllReduce 的启动时差中位数约 217 µs，结束时差中位数不足 1 µs。单侧内核时长可能包含等待。在 9,077 个已记录状态上重新计算，额外预留通信时间没有改变选档。
 
+## 单卡解码算子
+
+调度器决定一个步骤里有哪些请求。这个实验固定四条独立请求，单独比较一步里的注意力计算。将共用 K/V 的四个查询头组织成矩阵，用 Triton `tl.dot` 计算分页注意力，接入 vLLM 的 36 层解码路径。保留上游的页表、KV 写入、预填充和贪心采样。
+
+| 执行方式 | 原生 FlashAttention 2 | 四头广播 | 四头 tl.dot | dot 相对原生的同轮变化 |
+| --- | ---: | ---: | ---: | ---: |
+| eager | 185.18 | 201.57 | 199.47 | +7.84%，5/6 轮更快 |
+| CUDA Graph | 282.13 | 271.33 | 291.05 | +3.12%，5/6 轮更快 |
+
+单位为整批输出 token/s，六轮中位数。每条约 1K 输入，首 token 后再生成 64 个 token。两组中四条请求在六轮内均逐 token 一致。Graph 下 dot 相对广播六轮都快，eager 下只有一轮更快。[逐轮结果、计时边界与复跑](kernels/decode/README.md) · [算子](kernels/decode/dot4.py) · [图捕获](kernels/decode/graph.py)
+
 ## 从干净检出复算
 
 Python 3.11 及以上，使用标准库。无需 GPU、模型或网络。
@@ -40,4 +51,4 @@ Python 3.11 及以上，使用标准库。无需 GPU、模型或网络。
 python -B verify.py
 ```
 
-入口依次检查调度单测、双卡事件、固定预算对照和单卡收尾策略。公开数据只保留复算所需的字段，具体范围见各实验说明。需要运行新服务时，先看 [环境与 GPU 命令](native/README.md)。
+入口依次检查调度单测、双卡事件、固定预算对照、单卡收尾策略和解码算子实验。公开数据只保留复算所需的字段，具体范围见各实验说明。需要运行新服务时，先看[环境与 GPU 命令](native/README.md)。

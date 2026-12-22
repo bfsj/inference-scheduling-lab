@@ -1,0 +1,175 @@
+{"at": 20.2732379, "kind": "setup", "device": "NVIDIA GeForce RTX 4090", "vllm": "0.32.0", "torch": "2.13.0+cu130", "triton": "3.7.1", "seed": 107, "warm": 20, "repeats": 200}
+{"at": 21.7121444, "kind": "accuracy", "case": "boundary", "layout": "HND", "mode": "vllm_fa2", "lens": [1, 16, 17, 257], "strides": [32768, 256, 4096, 1], "max_err": 0.0035366117361390614}
+{"at": 23.9196544, "kind": "accuracy", "case": "boundary", "layout": "HND", "mode": "broadcast", "lens": [1, 16, 17, 257], "strides": [32768, 256, 4096, 1], "max_err": 0.0035366117361390614}
+{"at": 24.2167835, "kind": "accuracy", "case": "boundary", "layout": "HND", "mode": "dot", "lens": [1, 16, 17, 257], "strides": [32768, 256, 4096, 1], "max_err": 0.0035366117361390614}
+{"at": 24.2217615, "kind": "accuracy", "case": "single", "layout": "HND", "mode": "vllm_fa2", "lens": [1024], "strides": [32768, 256, 4096, 1], "max_err": 0.0005534965446985785}
+{"at": 26.4201455, "kind": "accuracy", "case": "single", "layout": "HND", "mode": "broadcast", "lens": [1024], "strides": [32768, 256, 4096, 1], "max_err": 0.0004579458627505528}
+{"at": 26.691932, "kind": "accuracy", "case": "single", "layout": "HND", "mode": "dot", "lens": [1024], "strides": [32768, 256, 4096, 1], "max_err": 0.0005534965446985785}
+{"at": 26.6945937, "kind": "timing", "case": "single", "layout": "HND", "mode": "vllm_fa2", "round": 1, "start": 26.6921201, "us": 12.031999826431274}
+{"at": 26.7035103, "kind": "timing", "case": "single", "layout": "HND", "mode": "broadcast", "round": 1, "start": 26.6950457, "us": 42.18768119812012}
+{"at": 26.7055776, "kind": "timing", "case": "single", "layout": "HND", "mode": "dot", "round": 1, "start": 26.7036273, "us": 9.635840058326721}
+{"at": 26.7076483, "kind": "timing", "case": "single", "layout": "HND", "mode": "dot", "round": 2, "start": 26.7056971, "us": 9.640960097312927}
+{"at": 26.7165484, "kind": "timing", "case": "single", "layout": "HND", "mode": "broadcast", "round": 2, "start": 26.7080877, "us": 42.188801765441895}
+{"at": 26.7191153, "kind": "timing", "case": "single", "layout": "HND", "mode": "vllm_fa2", "round": 2, "start": 26.7166891, "us": 12.02623963356018}
+{"at": 26.7280319, "kind": "timing", "case": "single", "layout": "HND", "mode": "broadcast", "round": 3, "start": 26.7195587, "us": 42.25535869598389}
+{"at": 26.7301023, "kind": "timing", "case": "single", "layout": "HND", "mode": "dot", "round": 3, "start": 26.7281523, "us": 9.640960097312927}
+{"at": 26.7326686, "kind": "timing", "case": "single", "layout": "HND", "mode": "vllm_fa2", "round": 3, "start": 26.7302427, "us": 12.021759748458862}
+{"at": 26.7352359, "kind": "timing", "case": "single", "layout": "HND", "mode": "vllm_fa2", "round": 4, "start": 26.7328088, "us": 12.026879787445068}
+{"at": 26.7372992, "kind": "timing", "case": "single", "layout": "HND", "mode": "dot", "round": 4, "start": 26.7353513, "us": 9.639679789543152}
+{"at": 26.7461967, "kind": "timing", "case": "single", "layout": "HND", "mode": "broadcast", "round": 4, "start": 26.7377396, "us": 42.17855930328369}
+{"at": 26.7482703, "kind": "timing", "case": "single", "layout": "HND", "mode": "dot", "round": 5, "start": 26.7463174, "us": 9.65120017528534}
+{"at": 26.7508337, "kind": "timing", "case": "single", "layout": "HND", "mode": "vllm_fa2", "round": 5, "start": 26.7484083, "us": 12.025279998779297}
+{"at": 26.7597473, "kind": "timing", "case": "single", "layout": "HND", "mode": "broadcast", "round": 5, "start": 26.7512753, "us": 42.25535869598389}
+{"at": 26.7686677, "kind": "timing", "case": "single", "layout": "HND", "mode": "broadcast", "round": 6, "start": 26.7601898, "us": 42.253761291503906}
+{"at": 26.7712507, "kind": "timing", "case": "single", "layout": "HND", "mode": "vllm_fa2", "round": 6, "start": 26.7688205, "us": 12.026879787445068}
+{"at": 26.7733254, "kind": "timing", "case": "single", "layout": "HND", "mode": "dot", "round": 6, "start": 26.7713757, "us": 9.651039838790894}
+{"at": 26.801414, "kind": "accuracy", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "lens": [1024, 1024, 1024, 1024], "strides": [32768, 256, 4096, 1], "max_err": 0.000566919485894074}
+{"at": 26.8043036, "kind": "accuracy", "case": "equal", "layout": "HND", "mode": "broadcast", "lens": [1024, 1024, 1024, 1024], "strides": [32768, 256, 4096, 1], "max_err": 0.000488279966874533}
+{"at": 26.8069613, "kind": "accuracy", "case": "equal", "layout": "HND", "mode": "dot", "lens": [1024, 1024, 1024, 1024], "strides": [32768, 256, 4096, 1], "max_err": 0.000657407118866915}
+{"at": 26.8115396, "kind": "timing", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "round": 1, "start": 26.8072274, "us": 21.30352020263672}
+{"at": 26.8206196, "kind": "timing", "case": "equal", "layout": "HND", "mode": "broadcast", "round": 1, "start": 26.8119984, "us": 42.982401847839355}
+{"at": 26.8228288, "kind": "timing", "case": "equal", "layout": "HND", "mode": "dot", "round": 1, "start": 26.8207469, "us": 10.296319723129272}
+{"at": 26.8250282, "kind": "timing", "case": "equal", "layout": "HND", "mode": "dot", "round": 2, "start": 26.822952, "us": 10.280959606170654}
+{"at": 26.8340933, "kind": "timing", "case": "equal", "layout": "HND", "mode": "broadcast", "round": 2, "start": 26.8254769, "us": 42.977280616760254}
+{"at": 26.8386045, "kind": "timing", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "round": 2, "start": 26.8343256, "us": 21.288959980010986}
+{"at": 26.8475921, "kind": "timing", "case": "equal", "layout": "HND", "mode": "broadcast", "round": 3, "start": 26.8390548, "us": 42.577757835388184}
+{"at": 26.8496618, "kind": "timing", "case": "equal", "layout": "HND", "mode": "dot", "round": 3, "start": 26.8477089, "us": 9.661279916763306}
+{"at": 26.8538897, "kind": "timing", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "round": 3, "start": 26.8498795, "us": 19.951200485229492}
+{"at": 26.8581221, "kind": "timing", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "round": 4, "start": 26.8541079, "us": 19.962879419326782}
+{"at": 26.8601899, "kind": "timing", "case": "equal", "layout": "HND", "mode": "dot", "round": 4, "start": 26.8582358, "us": 9.670400023460388}
+{"at": 26.8686934, "kind": "timing", "case": "equal", "layout": "HND", "mode": "broadcast", "round": 4, "start": 26.86061, "us": 40.314879417419434}
+{"at": 26.8707621, "kind": "timing", "case": "equal", "layout": "HND", "mode": "dot", "round": 5, "start": 26.8688099, "us": 9.656320214271545}
+{"at": 26.8749921, "kind": "timing", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "round": 5, "start": 26.8709788, "us": 19.962879419326782}
+{"at": 26.8835022, "kind": "timing", "case": "equal", "layout": "HND", "mode": "broadcast", "round": 5, "start": 26.8754151, "us": 40.32512187957764}
+{"at": 26.8920081, "kind": "timing", "case": "equal", "layout": "HND", "mode": "broadcast", "round": 6, "start": 26.883925, "us": 40.314879417419434}
+{"at": 26.8962376, "kind": "timing", "case": "equal", "layout": "HND", "mode": "vllm_fa2", "round": 6, "start": 26.892225, "us": 19.96127963066101}
+{"at": 26.8983078, "kind": "timing", "case": "equal", "layout": "HND", "mode": "dot", "round": 6, "start": 26.8963518, "us": 9.681919813156128}
+{"at": 26.9055274, "kind": "accuracy", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "lens": [1024, 987, 950, 913], "strides": [32768, 256, 4096, 1], "max_err": 0.0006368111002162669}
+{"at": 26.9082167, "kind": "accuracy", "case": "mixed", "layout": "HND", "mode": "broadcast", "lens": [1024, 987, 950, 913], "strides": [32768, 256, 4096, 1], "max_err": 0.00048550353736287466}
+{"at": 26.910959, "kind": "accuracy", "case": "mixed", "layout": "HND", "mode": "dot", "lens": [1024, 987, 950, 913], "strides": [32768, 256, 4096, 1], "max_err": 0.0005594265116025121}
+{"at": 26.9152682, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "round": 1, "start": 26.9112132, "us": 20.01919984817505}
+{"at": 26.9237967, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "broadcast", "round": 1, "start": 26.9157054, "us": 40.33535957336426}
+{"at": 26.9258687, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "dot", "round": 1, "start": 26.923918, "us": 9.640960097312927}
+{"at": 26.9279354, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "dot", "round": 2, "start": 26.9259863, "us": 9.644960165023804}
+{"at": 26.936445, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "broadcast", "round": 2, "start": 26.9283578, "us": 40.328640937805176}
+{"at": 26.9406912, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "round": 2, "start": 26.9366679, "us": 20.003840923309326}
+{"at": 26.9492035, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "broadcast", "round": 3, "start": 26.9411151, "us": 40.32512187957764}
+{"at": 26.9512658, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "dot", "round": 3, "start": 26.9493203, "us": 9.620479941368103}
+{"at": 26.9555016, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "round": 3, "start": 26.9514837, "us": 19.988479614257812}
+{"at": 26.9597397, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "round": 4, "start": 26.9557204, "us": 19.998719692230225}
+{"at": 26.9617991, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "dot", "round": 4, "start": 26.9598544, "us": 9.620479941368103}
+{"at": 26.9703093, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "broadcast", "round": 4, "start": 26.9622216, "us": 40.330238342285156}
+{"at": 26.9723697, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "dot", "round": 5, "start": 26.9704258, "us": 9.620000123977661}
+{"at": 26.9766028, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "round": 5, "start": 26.9725857, "us": 19.99232053756714}
+{"at": 26.9851117, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "broadcast", "round": 5, "start": 26.9770257, "us": 40.32512187957764}
+{"at": 26.9936237, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "broadcast", "round": 6, "start": 26.9855363, "us": 40.32927989959717}
+{"at": 26.9978638, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "vllm_fa2", "round": 6, "start": 26.9938438, "us": 19.998559951782227}
+{"at": 26.9999254, "kind": "timing", "case": "mixed", "layout": "HND", "mode": "dot", "round": 6, "start": 26.9979789, "us": 9.635840058326721}
+{"at": 27.0102506, "kind": "accuracy", "case": "long", "layout": "HND", "mode": "vllm_fa2", "lens": [4096, 3093, 2065, 1067], "strides": [32768, 256, 4096, 1], "max_err": 0.0006427889078580162}
+{"at": 29.2706964, "kind": "accuracy", "case": "long", "layout": "HND", "mode": "broadcast", "lens": [4096, 3093, 2065, 1067], "strides": [32768, 256, 4096, 1], "max_err": 0.0004751210716703591}
+{"at": 29.6734328, "kind": "accuracy", "case": "long", "layout": "HND", "mode": "dot", "lens": [4096, 3093, 2065, 1067], "strides": [32768, 256, 4096, 1], "max_err": 0.0006098988518916659}
+{"at": 29.6814449, "kind": "timing", "case": "long", "layout": "HND", "mode": "vllm_fa2", "round": 1, "start": 29.6739182, "us": 37.113919258117676}
+{"at": 29.7050698, "kind": "timing", "case": "long", "layout": "HND", "mode": "broadcast", "round": 1, "start": 29.6826246, "us": 112.01536178588867}
+{"at": 29.7084756, "kind": "timing", "case": "long", "layout": "HND", "mode": "dot", "round": 1, "start": 29.7052767, "us": 15.820800065994263}
+{"at": 29.7118673, "kind": "timing", "case": "long", "layout": "HND", "mode": "dot", "round": 2, "start": 29.7086706, "us": 15.815680027008057}
+{"at": 29.7354546, "kind": "timing", "case": "long", "layout": "HND", "mode": "broadcast", "round": 2, "start": 29.7130189, "us": 112.00511932373047}
+{"at": 29.7433076, "kind": "timing", "case": "long", "layout": "HND", "mode": "vllm_fa2", "round": 2, "start": 29.7358568, "us": 37.08928108215332}
+{"at": 29.7668991, "kind": "timing", "case": "long", "layout": "HND", "mode": "broadcast", "round": 3, "start": 29.7444603, "us": 112.00511932373047}
+{"at": 29.7702851, "kind": "timing", "case": "long", "layout": "HND", "mode": "dot", "round": 3, "start": 29.767092, "us": 15.79967975616455}
+{"at": 29.7781191, "kind": "timing", "case": "long", "layout": "HND", "mode": "vllm_fa2", "round": 3, "start": 29.7706831, "us": 37.022719383239746}
+{"at": 29.7859578, "kind": "timing", "case": "long", "layout": "HND", "mode": "vllm_fa2", "round": 4, "start": 29.7785199, "us": 37.026400566101074}
+{"at": 29.7893293, "kind": "timing", "case": "long", "layout": "HND", "mode": "dot", "round": 4, "start": 29.786144, "us": 15.769599676132202}
+{"at": 29.8128679, "kind": "timing", "case": "long", "layout": "HND", "mode": "broadcast", "round": 4, "start": 29.7904742, "us": 111.79936408996582}
+{"at": 29.8162479, "kind": "timing", "case": "long", "layout": "HND", "mode": "dot", "round": 5, "start": 29.8130605, "us": 15.774719715118408}
+{"at": 29.8240817, "kind": "timing", "case": "long", "layout": "HND", "mode": "vllm_fa2", "round": 5, "start": 29.8166456, "us": 37.022719383239746}
+{"at": 29.8476355, "kind": "timing", "case": "long", "layout": "HND", "mode": "broadcast", "round": 5, "start": 29.8252323, "us": 111.83103561401367}
+{"at": 29.8707056, "kind": "timing", "case": "long", "layout": "HND", "mode": "broadcast", "round": 6, "start": 29.8487859, "us": 109.42463874816895}
+{"at": 29.8780842, "kind": "timing", "case": "long", "layout": "HND", "mode": "vllm_fa2", "round": 6, "start": 29.871083, "us": 34.856319427490234}
+{"at": 29.8812578, "kind": "timing", "case": "long", "layout": "HND", "mode": "dot", "round": 6, "start": 29.8782592, "us": 14.84287977218628}
+{"at": 29.890404, "kind": "accuracy", "case": "boundary", "layout": "NHD", "mode": "vllm_fa2", "lens": [1, 16, 17, 257], "strides": [32768, 2048, 256, 1], "max_err": 0.0058449833723002165}
+{"at": 32.1203279, "kind": "accuracy", "case": "boundary", "layout": "NHD", "mode": "broadcast", "lens": [1, 16, 17, 257], "strides": [32768, 2048, 256, 1], "max_err": 0.0058449833723002165}
+{"at": 32.4987638, "kind": "accuracy", "case": "boundary", "layout": "NHD", "mode": "dot", "lens": [1, 16, 17, 257], "strides": [32768, 2048, 256, 1], "max_err": 0.0058449833723002165}
+{"at": 32.5052061, "kind": "accuracy", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "lens": [1024], "strides": [32768, 2048, 256, 1], "max_err": 0.0006406461522077411}
+{"at": 34.452172, "kind": "accuracy", "case": "single", "layout": "NHD", "mode": "broadcast", "lens": [1024], "strides": [32768, 2048, 256, 1], "max_err": 0.0004806533913884192}
+{"at": 34.7634113, "kind": "accuracy", "case": "single", "layout": "NHD", "mode": "dot", "lens": [1024], "strides": [32768, 2048, 256, 1], "max_err": 0.0005942079307192649}
+{"at": 34.7660813, "kind": "timing", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "round": 1, "start": 34.7636056, "us": 12.040480375289917}
+{"at": 34.7751112, "kind": "timing", "case": "single", "layout": "NHD", "mode": "broadcast", "round": 1, "start": 34.7665405, "us": 42.736639976501465}
+{"at": 34.7771809, "kind": "timing", "case": "single", "layout": "NHD", "mode": "dot", "round": 1, "start": 34.7752404, "us": 9.588639736175537}
+{"at": 34.7792399, "kind": "timing", "case": "single", "layout": "NHD", "mode": "dot", "round": 2, "start": 34.7772996, "us": 9.589759707450867}
+{"at": 34.7882581, "kind": "timing", "case": "single", "layout": "NHD", "mode": "broadcast", "round": 2, "start": 34.7796898, "us": 42.734880447387695}
+{"at": 34.7908313, "kind": "timing", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "round": 2, "start": 34.7884011, "us": 12.031999826431274}
+{"at": 34.7998598, "kind": "timing", "case": "single", "layout": "NHD", "mode": "broadcast", "round": 3, "start": 34.791285, "us": 42.729759216308594}
+{"at": 34.801923, "kind": "timing", "case": "single", "layout": "NHD", "mode": "dot", "round": 3, "start": 34.7999821, "us": 9.588639736175537}
+{"at": 34.8044894, "kind": "timing", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "round": 3, "start": 34.8020625, "us": 12.030559778213501}
+{"at": 34.807055, "kind": "timing", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "round": 4, "start": 34.8046281, "us": 12.031999826431274}
+{"at": 34.8091083, "kind": "timing", "case": "single", "layout": "NHD", "mode": "dot", "round": 4, "start": 34.8071697, "us": 9.594560265541077}
+{"at": 34.8181057, "kind": "timing", "case": "single", "layout": "NHD", "mode": "broadcast", "round": 4, "start": 34.8095531, "us": 42.653279304504395}
+{"at": 34.8201613, "kind": "timing", "case": "single", "layout": "NHD", "mode": "dot", "round": 5, "start": 34.8182223, "us": 9.584640264511108}
+{"at": 34.8227246, "kind": "timing", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "round": 5, "start": 34.8202984, "us": 12.031999826431274}
+{"at": 34.8317394, "kind": "timing", "case": "single", "layout": "NHD", "mode": "broadcast", "round": 5, "start": 34.8231695, "us": 42.741122245788574}
+{"at": 34.8407705, "kind": "timing", "case": "single", "layout": "NHD", "mode": "broadcast", "round": 6, "start": 34.832201, "us": 42.734880447387695}
+{"at": 34.8433394, "kind": "timing", "case": "single", "layout": "NHD", "mode": "vllm_fa2", "round": 6, "start": 34.8409131, "us": 12.031999826431274}
+{"at": 34.8453908, "kind": "timing", "case": "single", "layout": "NHD", "mode": "dot", "round": 6, "start": 34.8434536, "us": 9.589759707450867}
+{"at": 34.8521919, "kind": "accuracy", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "lens": [1024, 1024, 1024, 1024], "strides": [32768, 2048, 256, 1], "max_err": 0.0005662576285287713}
+{"at": 34.8547542, "kind": "accuracy", "case": "equal", "layout": "NHD", "mode": "broadcast", "lens": [1024, 1024, 1024, 1024], "strides": [32768, 2048, 256, 1], "max_err": 0.0004875705130595598}
+{"at": 34.8571289, "kind": "accuracy", "case": "equal", "layout": "NHD", "mode": "dot", "lens": [1024, 1024, 1024, 1024], "strides": [32768, 2048, 256, 1], "max_err": 0.0006848635601597597}
+{"at": 34.861666, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "round": 1, "start": 34.8573842, "us": 21.18000030517578}
+{"at": 34.8708167, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "broadcast", "round": 1, "start": 34.8621275, "us": 43.325438499450684}
+{"at": 34.8730052, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "dot", "round": 1, "start": 34.8709412, "us": 10.214400291442871}
+{"at": 34.8751891, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "dot", "round": 2, "start": 34.873127, "us": 10.209280252456665}
+{"at": 34.8843246, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "broadcast", "round": 2, "start": 34.8756409, "us": 43.31520080566406}
+{"at": 34.8888121, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "round": 2, "start": 34.8845553, "us": 21.181440353393555}
+{"at": 34.8979635, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "broadcast", "round": 3, "start": 34.8892746, "us": 43.325438499450684}
+{"at": 34.9001551, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "dot", "round": 3, "start": 34.8980913, "us": 10.213439464569092}
+{"at": 34.9046388, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "round": 3, "start": 34.9003844, "us": 21.17055892944336}
+{"at": 34.9091289, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "round": 4, "start": 34.9048703, "us": 21.186559200286865}
+{"at": 34.9113159, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "dot", "round": 4, "start": 34.9092519, "us": 10.217920541763306}
+{"at": 34.9204545, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "broadcast", "round": 4, "start": 34.9117682, "us": 43.320322036743164}
+{"at": 34.9226401, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "dot", "round": 5, "start": 34.9205773, "us": 10.212479829788208}
+{"at": 34.9271235, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "round": 5, "start": 34.922869, "us": 21.171200275421143}
+{"at": 34.9362609, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "broadcast", "round": 5, "start": 34.9275742, "us": 43.325438499450684}
+{"at": 34.9453998, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "broadcast", "round": 6, "start": 34.9367142, "us": 43.320322036743164}
+{"at": 34.9498842, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "vllm_fa2", "round": 6, "start": 34.9456315, "us": 21.16096019744873}
+{"at": 34.952069, "kind": "timing", "case": "equal", "layout": "NHD", "mode": "dot", "round": 6, "start": 34.9500055, "us": 10.219520330429077}
+{"at": 34.9635773, "kind": "accuracy", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "lens": [1024, 987, 950, 913], "strides": [32768, 2048, 256, 1], "max_err": 0.0006592979789248887}
+{"at": 34.9661455, "kind": "accuracy", "case": "mixed", "layout": "NHD", "mode": "broadcast", "lens": [1024, 987, 950, 913], "strides": [32768, 2048, 256, 1], "max_err": 0.0004855987981919052}
+{"at": 34.9685037, "kind": "accuracy", "case": "mixed", "layout": "NHD", "mode": "dot", "lens": [1024, 987, 950, 913], "strides": [32768, 2048, 256, 1], "max_err": 0.0006920302309383619}
+{"at": 34.9730456, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "round": 1, "start": 34.96876, "us": 21.20192050933838}
+{"at": 34.9821725, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "broadcast", "round": 1, "start": 34.9735036, "us": 43.228158950805664}
+{"at": 34.9843447, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "dot", "round": 1, "start": 34.9822943, "us": 10.152959823608398}
+{"at": 34.9865134, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "dot", "round": 2, "start": 34.9844649, "us": 10.142719745635986}
+{"at": 34.9956284, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "broadcast", "round": 2, "start": 34.9869637, "us": 43.22303771972656}
+{"at": 35.0001242, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "round": 2, "start": 34.9958634, "us": 21.205439567565918}
+{"at": 35.009248, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "broadcast", "round": 3, "start": 35.0005794, "us": 43.23840141296387}
+{"at": 35.0114207, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "dot", "round": 3, "start": 35.0093706, "us": 10.152159929275513}
+{"at": 35.0159118, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "round": 3, "start": 35.0116508, "us": 21.205439567565918}
+{"at": 35.020416, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "round": 4, "start": 35.0161536, "us": 21.20176076889038}
+{"at": 35.0225854, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "dot", "round": 4, "start": 35.0205359, "us": 10.147839784622192}
+{"at": 35.0317006, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "broadcast", "round": 4, "start": 35.0230353, "us": 43.228158950805664}
+{"at": 35.0338681, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "dot", "round": 5, "start": 35.0318208, "us": 10.136640071868896}
+{"at": 35.0383539, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "round": 5, "start": 35.0340974, "us": 21.185600757598877}
+{"at": 35.0472341, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "broadcast", "round": 5, "start": 35.038806, "us": 42.02415943145752}
+{"at": 35.0557997, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "broadcast", "round": 6, "start": 35.0476613, "us": 40.570878982543945}
+{"at": 35.0600178, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "vllm_fa2", "round": 6, "start": 35.0560184, "us": 19.896320104599}
+{"at": 35.0620584, "kind": "timing", "case": "mixed", "layout": "NHD", "mode": "dot", "round": 6, "start": 35.0601313, "us": 9.538559913635254}
+{"at": 35.0718827, "kind": "accuracy", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "lens": [4096, 3093, 2065, 1067], "strides": [32768, 2048, 256, 1], "max_err": 0.0005406005979146367}
+{"at": 36.6878092, "kind": "accuracy", "case": "long", "layout": "NHD", "mode": "broadcast", "lens": [4096, 3093, 2065, 1067], "strides": [32768, 2048, 256, 1], "max_err": 0.00048761439680930496}
+{"at": 37.0727689, "kind": "accuracy", "case": "long", "layout": "NHD", "mode": "dot", "lens": [4096, 3093, 2065, 1067], "strides": [32768, 2048, 256, 1], "max_err": 0.0005465374577291182}
+{"at": 37.0807447, "kind": "timing", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "round": 1, "start": 37.073231, "us": 37.212159633636475}
+{"at": 37.1043959, "kind": "timing", "case": "long", "layout": "NHD", "mode": "broadcast", "round": 1, "start": 37.0819075, "us": 112.22016334533691}
+{"at": 37.1077924, "kind": "timing", "case": "long", "layout": "NHD", "mode": "dot", "round": 1, "start": 37.1045973, "us": 15.790079832077026}
+{"at": 37.1111715, "kind": "timing", "case": "long", "layout": "NHD", "mode": "dot", "round": 2, "start": 37.1079841, "us": 15.774719715118408}
+{"at": 37.134798, "kind": "timing", "case": "long", "layout": "NHD", "mode": "broadcast", "round": 2, "start": 37.1123252, "us": 112.18432426452637}
+{"at": 37.1426868, "kind": "timing", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "round": 2, "start": 37.135215, "us": 37.18976020812988}
+{"at": 37.1663158, "kind": "timing", "case": "long", "layout": "NHD", "mode": "broadcast", "round": 3, "start": 37.1438425, "us": 112.1945571899414}
+{"at": 37.169697, "kind": "timing", "case": "long", "layout": "NHD", "mode": "dot", "round": 3, "start": 37.1665056, "us": 15.800319910049438}
+{"at": 37.1775653, "kind": "timing", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "round": 3, "start": 37.1700978, "us": 37.17632055282593}
+{"at": 37.1854408, "kind": "timing", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "round": 4, "start": 37.1779695, "us": 37.18656063079834}
+{"at": 37.1888211, "kind": "timing", "case": "long", "layout": "NHD", "mode": "dot", "round": 4, "start": 37.1856294, "us": 15.795199871063232}
+{"at": 37.2124527, "kind": "timing", "case": "long", "layout": "NHD", "mode": "broadcast", "round": 4, "start": 37.1899719, "us": 112.22864151000977}
+{"at": 37.2158382, "kind": "timing", "case": "long", "layout": "NHD", "mode": "dot", "round": 5, "start": 37.2126424, "us": 15.815680027008057}
+{"at": 37.2237282, "kind": "timing", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "round": 5, "start": 37.2162507, "us": 37.2273588180542}
+{"at": 37.2473485, "kind": "timing", "case": "long", "layout": "NHD", "mode": "broadcast", "round": 5, "start": 37.2248805, "us": 112.17920303344727}
+{"at": 37.2709751, "kind": "timing", "case": "long", "layout": "NHD", "mode": "broadcast", "round": 6, "start": 37.2485008, "us": 112.20479965209961}
+{"at": 37.2788551, "kind": "timing", "case": "long", "layout": "NHD", "mode": "vllm_fa2", "round": 6, "start": 37.2713773, "us": 37.2326397895813}
+{"at": 37.2822256, "kind": "timing", "case": "long", "layout": "NHD", "mode": "dot", "round": 6, "start": 37.2790415, "us": 15.764479637145996}

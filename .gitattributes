@@ -3,5 +3,7 @@
 *.yml text eol=lf
 *.txt text eol=lf
 native/evidence/** -text
+kernels/decode/independent-prompts.json -text
+kernels/decode/evidence/** -text
 experiments/**/*.csv -text
 experiments/**/*.json -text

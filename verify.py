@@ -15,3 +15,4 @@ if __name__ == "__main__":
     run("-m", "unittest", "discover", "-s", "native", "-v")
     for name in ("tp2", "mixed512", "stepfit"):
         run(f"experiments/{name}/verify.py")
+    run("kernels/decode/verify.py")
