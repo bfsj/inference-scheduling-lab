@@ -43,6 +43,8 @@
 
 单位为整批输出 token/s，六轮中位数。每条约 1K 输入，首 token 后再生成 64 个 token。两组中四条请求在六轮内均逐 token 一致。Graph 下 dot 相对广播六轮都快，eager 下只有一轮更快。[逐轮结果、计时边界与复跑](kernels/decode/README.md) · [算子](kernels/decode/dot4.py) · [图捕获](kernels/decode/graph.py)
 
+再把四条输入改成长短混合，最短 128、最长 4,096 token。双方都开 CUDA Graph，三档各八轮，四头 dot 的整模型解码吞吐在 24 对中都高于原生 FA2。每轮把三批的输出量除以累计解码时间，八轮中位数从 **300.80 增至 309.97 token/s**，同轮增幅中位数为 **3.04%**。96 对自由生成中有 94 对的 65 个 token 完全相同，另两对分别从第 2、39 个 token 开始分叉。计时不含首 token，也未测线上服务容量。[混合长度与分页核验](kernels/mixed-decode/README.md)
+
 ## 从干净检出复算
 
 Python 3.11 及以上，使用标准库。无需 GPU、模型或网络。

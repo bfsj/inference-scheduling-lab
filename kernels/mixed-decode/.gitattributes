@@ -1,0 +1,6 @@
+*.sha256 text eol=lf
+*.sh text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.csv text eol=crlf
+*.gz binary

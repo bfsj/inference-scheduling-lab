@@ -1,0 +1,15 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "baseline": false,
+  "run_s": 140.55229783058167,
+  "samples": 543,
+  "max_interval_ms": 310.67651812918484,
+  "peak_used_gib": 20.71893310546875,
+  "external_compute_samples": 0,
+  "timed_samples": 172,
+  "min_samples": 3,
+  "test_samples": 152,
+  "other_device_monitored": 152,
+  "other_device_busy": 152,
+  "median_sm_mhz": 2730.0
+}
