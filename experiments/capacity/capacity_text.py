@@ -19,7 +19,7 @@ def make(s,t,spread):
         return {'fail':'未达标','pass':'达标','unknown':'无效轮不足以判定','open':'未测到失败'}[v]
     def ceiling(c):
         return '—' if c is None else str(c)
-    line('# 双卡服务在什么输入率下还能按时回应？')
+    line('# 双卡张量并行（TP=2）服务容量测试报告')
     line()
     line(f"Qwen3-4B，BF16，vLLM {meta['versions']['vllm']}，两张 RTX 4090 做 TP=2。"
          f"同一服务完成 {len(cells)} 组，共 {len(t['requests']):,} 次计分请求，每组 64 条。"
@@ -46,7 +46,7 @@ def make(s,t,spread):
     for rate in rates:
         row(rate,*[' / '.join(str(v) if v is not None else '×' for v in s['arms'][m]['levels'][rate]['counts']) for m in MODES])
     line()
-    line("## 低档逐轮比较")
+    line("## 低到达率下的逐轮对比")
     line()
     line("停顿差为 mixed512 减 native 的长流最大间隔 P95。首事件差为 stepfit 减 mixed512 的全部 64 条首事件 P95。"
          "两种延迟差都以负值为改善。逐条差另按工单 ID 对齐再取中位数，和两个 P95 相减不同。"
@@ -95,7 +95,7 @@ def make(s,t,spread):
             row(rate,m if m!='stepfit' else "自身复测",spread(p,'ttft_p95_ms'),spread(p,'long_max_gap_p95_ms'),
                 spread(p,'goodput_rps',3),score('same_first'),score('same'))
     line()
-    line("## 自适应限长实际生效了吗？")
+    line("## 自适应限长的触发次数与请求覆盖范围")
     line()
     line("native 与 adaptive 使用同一记录器。native 沿用原生默认预算。adaptive 在调用原生调度时启用自适应阈值，"
          "N 为运行与等待请求之和。当 N>1 时，单个请求的上限为 max(128, 2048 // N)。"
