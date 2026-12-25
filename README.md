@@ -1,12 +1,22 @@
 # Inference Scheduling Lab
 
+基于 [vLLM V1](https://github.com/vllm-project/vllm) 和 Qwen3-4B，研究 GPU 显存有限时如何调度请求、减少重复计算，并加快逐 token 解码。仓库包含可切换的调度器、Triton 分页注意力算子、GPTQ 量化代码，以及与 vLLM 原生路径对照的回放工具和逐轮记录。
+
+## 实现与对照
+
+| 模块 | 实现 | 代表性结果及适用范围 |
+| --- | --- | --- |
+| [投机解码](experiments/spec_pressure/README.md) | 根据运行与排队请求的 KV 页需求，决定是否暂停 Qwen3-0.6B 的草稿前向 | 两段 Mooncake 过载回放相对原生 K=2 吞吐提高 37%–43%，仍低于普通生成 |
+| [KV 准入与抢占](experiments/kv_pressure/README.md) | 按剩余生成预算估算页需求，综合抢占历史、完成进度和重算代价选择让出页的请求 | 128 页压力实验中，抢占从 12 次降到 8 次，重算位置从 8,743 降到 2,560，达标数均为 60/80 |
+| [混合批调度](experiments/capacity/README.md) | 调整长输入与解码同批执行时的 token 预算，记录双卡 TP=2 的流式输出间隔 | 10 请求/秒下，固定 512 预算缩短长流停顿，但首个事件多等约 10 ms |
+| [分页注意力](kernels/decode/README.md) | 用 Triton `tl.dot` 合并 GQA 中共用 K/V 的四个查询头，接入全部 36 层 | 双方开启 CUDA Graph，三档[变长批次](kernels/mixed-decode/README.md)的整模型解码吞吐相对原生 FA2 提高 3.04% |
+| [权重与 KV 量化](experiments/quantization/README.md) | 实现 [GPTQ 分组量化与 INT4 打包](experiments/quantization/gptq/README.md)，对比 [vLLM 原生 KV 格式](experiments/quantization/kvcache/README.md) | 固定 73,728 个缓存位置，INT4 权重配 INT8 KV 的 PyTorch 峰值从全 BF16 的 18.04 降至 8.08 GiB，短文逐步困惑度从 26.04 升至 27.23 |
+
+在仓库根目录运行 `python -B verify.py` 可离线复核。GPU 实验使用 vLLM 0.32.0 和 RTX 4090，单卡、双卡张量并行、不同精度分别测量。各行使用独立负载，不能把增幅相加。[服务启动与复测](native/README.md) · [调度器](native/latency_scheduler.py) · [预算计算](native/budget.py)
+
+## 混合批调度如何影响一条请求
+
 长输入进入正在生成的批次时，一步应该处理多少个输入 token？算得太多，已经开始输出的请求要等。切得太细，又可能为了最后几十个 token 多跑一步。
-
-这个仓库在 **vLLM V1** 上实现了可切换的调度策略，用同一批请求比较流式输出、首 token 延迟和达标吞吐。模型为 Qwen3-4B BF16。双卡实验用两张 RTX 4090 做张量并行（TP=2），单卡实验单列。
-
-[投机解码](experiments/spec_pressure/README.md) · [调度器](native/latency_scheduler.py) · [预算计算](native/budget.py) · [Triton 分页解码](kernels/decode/README.md) · [启动和复测](native/README.md) · [离线核验](verify.py)
-
-## 先看一条请求
 
 在一组双卡回放中，第 20 条工单有 887 个输入 token。固定预算先算 501 个，再算 386 个。动态策略先算 756 个，再算 131 个。两种方式都要执行两步，首 token 只相差 0.34 ms。
 
@@ -52,9 +62,9 @@
 
 各实验还核对输出序列。例如第一组加长输入的 48 请求/秒对照中，首 token 相同 256/256，全部 token 相同 165/256。**严格输出等价未通过**。现有配对数据不能单独判定分叉原因。
 
-## 改了什么
+## 混合批调度与通信测量
 
-- **调度入口**。继承 vLLM 的调度器，在混合步骤优先安排已进入解码的请求，按当前时间预算暂时限制总 token 数，调用上游调度后恢复设置。KV 分配、前缀查询、抢占和生成均沿用 vLLM。原生对照保留相同的计时记录，另设不加载插件的 `--stock native`。
+- **调度入口**。继承 vLLM 的调度器，在混合步骤优先安排已进入解码的请求，按当前时间预算暂时限制总 token 数，调用上游调度后恢复设置。这组实验沿用 vLLM 的 KV 分配、前缀查询、抢占和生成逻辑。独立的[页池压力实验](experiments/kv_pressure/kv_scheduler.py)会改变准入和抢占候选顺序，仍由 vLLM 实际分配与回收页。原生对照保留相同的计时记录，另设不加载插件的 `--stock native`。
 - **预算选择**。`mixed512` 只限制同时有解码和待处理输入的步骤。`balanced` 用校准耗时、已等待时间与在途工作选档。`stepfit` 再估算算完队首输入所需的精确总量，仅在剩余时限内可以收尾时尝试放宽预算。
 - **通信诊断**。在独立探针中对齐两卡 [NCCL 集合通信](native/collectives.py) 和 [逐次内核时间线](native/route_probe.py)。292 对 AllReduce 的启动时差中位数约 217 µs，结束时差中位数不足 1 µs。单侧内核时长可能包含等待。在 9,077 个已记录状态上重新计算，额外预留通信时间没有改变选档。
 
@@ -79,4 +89,4 @@ Python 3.11 及以上，使用标准库。无需 GPU、模型或网络。
 python -B verify.py
 ```
 
-入口依次检查调度单测、双卡事件、固定预算对照、单卡收尾策略、投机解码和解码算子实验。公开数据只保留复算所需的字段，具体范围见各实验说明。需要运行新服务时，先看[环境与 GPU 命令](native/README.md)。
+入口检查调度单测、双卡事件、预算对照、投机解码、分页算子、KV 准入与抢占、量化记录。复算依赖的字段和计时边界见各实验说明。需要运行新服务时，先看[环境与 GPU 命令](native/README.md)。
