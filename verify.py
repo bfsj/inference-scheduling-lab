@@ -21,3 +21,5 @@ if __name__ == "__main__":
     run("experiments/capacity/capacity.py")
     run("-m", "unittest", "discover", "-s", "experiments/spec_pressure", "-v")
     run("experiments/spec_pressure/verify.py")
+    run("experiments/kv_pressure/test_kv.py", "-v")
+    run("experiments/kv_pressure/verify.py")
