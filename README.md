@@ -4,7 +4,7 @@
 
 这个仓库在 **vLLM V1** 上实现了可切换的调度策略，用同一批请求比较流式输出、首 token 延迟和达标吞吐。模型为 Qwen3-4B BF16。双卡实验用两张 RTX 4090 做张量并行（TP=2），单卡实验单列。
 
-[调度器](native/latency_scheduler.py) · [预算计算](native/budget.py) · [Triton 分页解码](kernels/decode/README.md) · [启动和复测](native/README.md) · [离线核验](verify.py)
+[投机解码](experiments/spec_pressure/README.md) · [调度器](native/latency_scheduler.py) · [预算计算](native/budget.py) · [Triton 分页解码](kernels/decode/README.md) · [启动和复测](native/README.md) · [离线核验](verify.py)
 
 ## 先看一条请求
 
@@ -28,6 +28,17 @@
 表中各列独立取四轮中位数。固定 512 相对原生，32 对回放都缩短了长回答的最长停顿 P95。10 请求/秒下，先按轮相减再取中位数，停顿减少 32.73 ms，首事件多等 9.73 ms。此档 256 对首个 token 全同，完整输出一致 197 对。按需收尾相对固定 512 在 31/32 对里停顿更长，首事件延迟改善也不稳定。两种策略都没有提高最高达标档。
 
 每轮 16 条长回答各生成 128 个 token，另外 48 条各生成 8 个。长流指标先取每条的最大间隔，再取最近秩 P95，在此样本数下等于最慢的一条。10 档由预先设定的规则触发，排在其余七档之后。以上为短轨迹上的最高通过档，不能视为持续服务能力。[实验协议和独立复跑](experiments/capacity/README.md) · [逐档报告](experiments/capacity/tables/REPORT.md) · [配对数据](experiments/capacity/tables/pairs.csv)
+
+## 单卡过载时还要继续起草吗
+
+用 Qwen3-0.6B 给 4B 起草时，如果所有在途和排队请求的已知 KV 页需求超过池容量，暂停草稿前向。等缺少草稿 KV 的请求退出后再恢复。对比的是同一张 RTX 4090 上的两段 Mooncake 轨迹，保留到达时间、长度和前缀关系，文本用固定内容替代。
+
+| 输出吞吐（token/s） | 原生普通生成 | 原生投机 K=2 | 按接受历史选 K | 加入容量开关 |
+| --- | ---: | ---: | ---: | ---: |
+| 对话，36 条 | **125.09** | 78.67 | 73.94 | 112.77 |
+| 工具调用，35 条 | **116.51** | 77.02 | 70.25 | 105.85 |
+
+容量开关相对原生 K=2 的同轮吞吐变化中位数为 **+43.35% 和 +37.47%**，相对普通生成仍低 9.85% 和 9.15%。工具调用两轮都没有实际起草。每段只跑两轮，全部策略均无请求同时达成首字和流式间隔目标。[策略、代价和复跑](experiments/spec_pressure/README.md) · [逐轮对照](experiments/spec_pressure/evidence/tables.md) · [离线核验](experiments/spec_pressure/verify.py)
 
 ## 其他调度对照
 
@@ -68,4 +79,4 @@ Python 3.11 及以上，使用标准库。无需 GPU、模型或网络。
 python -B verify.py
 ```
 
-入口依次检查调度单测、双卡事件、固定预算对照、单卡收尾策略和解码算子实验。公开数据只保留复算所需的字段，具体范围见各实验说明。需要运行新服务时，先看[环境与 GPU 命令](native/README.md)。
+入口依次检查调度单测、双卡事件、固定预算对照、单卡收尾策略、投机解码和解码算子实验。公开数据只保留复算所需的字段，具体范围见各实验说明。需要运行新服务时，先看[环境与 GPU 命令](native/README.md)。

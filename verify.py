@@ -19,3 +19,5 @@ if __name__ == "__main__":
     run("kernels/mixed-decode/test_recompute.py")
     run("experiments/capacity/test_capacity.py")
     run("experiments/capacity/capacity.py")
+    run("-m", "unittest", "discover", "-s", "experiments/spec_pressure", "-v")
+    run("experiments/spec_pressure/verify.py")

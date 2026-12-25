@@ -7,3 +7,4 @@ kernels/decode/independent-prompts.json -text
 kernels/decode/evidence/** -text
 experiments/**/*.csv -text
 experiments/**/*.json -text
+*.sh text eol=lf

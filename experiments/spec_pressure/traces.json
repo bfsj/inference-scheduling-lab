@@ -1,0 +1,12 @@
+{
+  "conversation": {
+    "url": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/8cdb4290380e2854cbb73b49fa0fccfcde93d497/FAST25-release/traces/conversation_trace.jsonl",
+    "source_sha256": "b8cbb061a85206d729d91cdc2981f43c9e0d99209dce588d3af5f7934408b9df",
+    "requests": 12031
+  },
+  "toolagent": {
+    "url": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/8cdb4290380e2854cbb73b49fa0fccfcde93d497/FAST25-release/traces/toolagent_trace.jsonl",
+    "source_sha256": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71",
+    "requests": 23608
+  }
+}
