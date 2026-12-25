@@ -1,0 +1,20 @@
+# Local GPU work directories, packaged checkpoints and client archives
+.venv/
+.cuda/
+.triton/
+.vllm/
+tmp/
+*.tgz
+*.tar.gz
+*.nsys-rep
+*.sqlite
+*.npy
+*.out
+/Qwen3-4B*/
+/bf[0-9]*/
+/fp[0-9]*/
+/w8[0-9]*/
+/gq[0-9]*/
+/rt[0-9]*/
+/system[0-9]*/
+/window.py

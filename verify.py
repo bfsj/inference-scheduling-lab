@@ -23,3 +23,6 @@ if __name__ == "__main__":
     run("experiments/spec_pressure/verify.py")
     run("experiments/kv_pressure/test_kv.py", "-v")
     run("experiments/kv_pressure/verify.py")
+    run("experiments/quantization/gptq/verify.py")
+    run("-m", "unittest", "discover", "-s", "experiments/quantization/kvcache", "-v")
+    run("experiments/quantization/kvcache/analyze.py")

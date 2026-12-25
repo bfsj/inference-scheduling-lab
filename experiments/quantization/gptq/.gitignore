@@ -1,0 +1,9 @@
+/data/
+/tmp/
+/.cuda/
+/.triton/
+/run[0-9]*/
+/run*.log
+/run*.tgz
+/checks/
+/frozen.sha256
